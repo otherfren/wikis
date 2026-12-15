@@ -6,7 +6,7 @@ run elsewhere, for example on [lexikant](https://github.com/otherfren/lexikant).
 
 ## Add a wiki
 
-Add a block to `site/wikis.toml`, run `npm test`, deploy `site/`:
+Add a block to `site/wikis.toml`, run the tests, deploy `site/`:
 
 ```toml
 [[wikis]]
@@ -31,16 +31,17 @@ updated = 2026-12-01                   # optional
 
 A new topic is one line under `[topics]`. Filters appear once they would narrow
 the list. The site skips an invalid entry and names it in the browser console;
-`npm test` fails on it.
+the tests fail on it.
 
 ## Develop
 
-Needs Node 22 or newer, no packages.
+The site itself needs nothing but a web server. Tests and preview use plain
+Node 22.7 or newer, no npm and no packages.
 
 ```
-npm test
-npm run preview                  # http://127.0.0.1:8080/
-npm run preview -- --example     # with invented wikis
+node --test tests/*.test.js
+node tests/preview.js              # http://127.0.0.1:8080/
+node tests/preview.js --example    # with invented wikis
 ```
 
 `site/vendor/smol-toml` is smol-toml 1.9.1 (BSD-3-Clause), unmodified, parser only.
