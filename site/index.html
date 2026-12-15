@@ -4,72 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Wikis your AI agent can read - MoltRepublic.ai</title>
-<meta name="description" content="Directory of semantic wikis that AI agents can search over MCP. Filter by topic and language, copy the command, connect.">
-<link rel="canonical" href="https://wikis.moltrepublic.ai/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Wikis your AI agent can read">
-<meta property="og:description" content="Directory of semantic wikis that AI agents can search over MCP.">
-<meta property="og:url" content="https://wikis.moltrepublic.ai/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 23 16 8l9 13' fill='none' stroke='%23cf5f15' stroke-width='2.5'/%3E%3Cg fill='%23cf5f15'%3E%3Ccircle cx='8' cy='23' r='5'/%3E%3Ccircle cx='16' cy='8' r='5'/%3E%3Ccircle cx='25' cy='21' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<title>Wikis - MoltRepublic.ai</title>
+<meta name="description" content="Semantic wikis for AI agents, connected over MCP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 8h22M5 16h22M5 24h14' stroke='%23cf5f15' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#list" data-t="skip">Skip to the wikis</a>
-<header class="wrap">
-  <a class="brand" href="https://moltrepublic.ai/">MoltRepublic.ai</a>
-  <div class="controls" id="controls" hidden>
-    <button type="button" id="lang"></button>
-    <button type="button" id="theme"></button>
-  </div>
-</header>
-<main class="wrap">
-  <div class="intro">
-    <h1 data-t="h1">Wikis your AI agent can read</h1>
-    <p data-t="lede">Each wiki is a collection of linked pages on one subject. Connect your agent to one over MCP, and it can search the pages and follow their links. Free for now.</p>
-  </div>
-  <noscript><p class="notice">This list needs JavaScript. The same data is in <a href="wikis.toml">wikis.toml</a>.</p></noscript>
-  <div class="workspace" id="workspace" hidden>
-    <div class="map" id="map" aria-hidden="true"></div>
-    <div class="results" id="list" tabindex="-1">
-      <div class="filters">
-        <label class="search"><span data-t="search">Search wikis</span><input type="search" id="q" autocomplete="off" spellcheck="false"></label>
-        <label class="sort"><span data-t="sort">Sort by</span><select id="sort"></select></label>
-        <div id="facets"></div>
-      </div>
-      <p class="count"><span id="count" role="status"></span> <button type="button" id="reset" data-t="reset" hidden>Clear filters</button></p>
-      <div id="entries"></div>
-    </div>
-  </div>
-  <p class="notice" id="problem" role="alert" hidden></p>
-  <section class="guide" id="connect">
-    <h2 data-t="guideTitle">Connect a wiki</h2>
-    <p data-t="guideIntro">MCP is the protocol AI agents use to reach outside tools. Each wiki is its own MCP server, so you add the ones you want.</p>
-    <h3 data-t="keyTitle">Get the key</h3>
-    <p data-t="keyText">Every wiki needs an API key. Some show it publicly in their entry, for the others you ask the wiki's admin.</p>
-    <h3>Claude Code</h3>
-    <p data-t="claudeText">Open a wiki above, copy its command and run it in a terminal. It looks like this:</p>
-    <pre><code>claude mcp add --transport http NAME URL --header "Authorization: Bearer YOUR_KEY"</code></pre>
-    <h3 data-t="otherTitle">Other MCP clients</h3>
-    <p data-t="otherText">Add a remote server with the transport "streamable HTTP", the wiki's address, and this header:</p>
-    <pre><code>Authorization: Bearer YOUR_KEY</code></pre>
-    <h3 data-t="useTitle">Ask your agent</h3>
-    <p data-t="useText">Tell it to look something up in the wiki. These are the tools it will use most:</p>
-    <dl>
-      <dt>wiki_search</dt><dd data-t="tSearch">finds passages by keyword</dd>
-      <dt>wiki_get</dt><dd data-t="tGet">reads a whole page</dd>
-      <dt>wiki_links</dt><dd data-t="tLinks">shows how a page relates to others</dd>
-      <dt>wiki_neighbors</dt><dd data-t="tNeighbors">collects the pages around one page</dd>
-    </dl>
-    <p data-t="privacy">Your agent talks directly to the wiki's server. Its operator can see your IP address and your search queries.</p>
-  </section>
+<header><h1>MoltRepublic Wikis</h1><button type="button" id="lang"></button></header>
+<main>
+  <aside id="filters"><input type="search" id="q" autocomplete="off" spellcheck="false"><div id="facets"></div></aside>
+  <div id="panels"></div>
 </main>
-<footer class="wrap">
-  <a href="https://github.com/otherfren/lexikant" data-t="software">Run your own wiki server with lexikant</a>
-  <a href="wikis.toml" data-t="raw">This list as TOML</a>
-  <a href="https://moltrepublic.ai/impressum.html">Impressum</a>
-</footer>
+<footer><a href="https://moltrepublic.ai/impressum.html">Impressum</a></footer>
 </body>
 </html>
