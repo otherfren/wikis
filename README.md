@@ -1,45 +1,21 @@
 # wikis.moltrepublic.ai
 
-Directory of semantic wikis that AI agents can search over MCP. A static site:
-the web server serves `site/`, there is no build step. The wikis themselves
-run elsewhere, for example on [lexikant](https://github.com/otherfren/lexikant).
+Directory of MCP wikis. Static files: serve `site/`.
 
-## Add a wiki
-
-Add a block to `site/wikis.toml`, deploy `site/` and look at the page:
+Add a wiki in `site/wikis.toml`:
 
 ```toml
 [[wikis]]
-slug = "my-wiki"                       # unique; becomes the MCP server name
+slug = "my-wiki"
 title = { en = "My wiki", de = "Mein Wiki" }
 summary = { en = "One sentence.", de = "Ein Satz." }
-topics = ["philosophy"]                # names from [topics] at the top
-lang = "en"                            # language of the pages
-endpoint = "https://wiki.example.org/mcp"
-access = "key"
-key = "the-public-key"
-license = "CC-BY-4.0"                  # optional
-pages = 1200                           # optional
-updated = 2026-12-01                   # optional
+topics = ["philosophy"]                # defined under [topics]
+lang = "en"
+access = "key"                         # or "contact", "soon"
+endpoint = "https://wiki.example.org/mcp"  # not with "soon"
+key = "public-key"                     # only with "key", visible to everyone
+# contact = "mailto:admin@example.org" # only with "contact"
+# optional: license = "CC-BY-4.0", pages = 1200, updated = 2026-12-01
 ```
 
-| `access` | Meaning | Needs |
-|---|---|---|
-| `"key"` | the key is shown to everyone | `endpoint`, `key` |
-| `"contact"` | visitors ask the admin for a key | `endpoint`, `contact` (`mailto:` or `https://`) |
-| `"soon"` | announced, not online yet | neither |
-
-A new topic is one line under `[topics]`. Filters appear once they would narrow
-the list. The site skips an invalid entry and names it in the browser console.
-A TOML syntax error replaces the whole list with an error message.
-
-## Preview
-
-```
-python3 -m http.server -d site     # http://127.0.0.1:8000/
-```
-
-Opening `index.html` as a file does not work: browsers block loading
-`wikis.toml` over `file://`.
-
-`site/vendor/smol-toml` is smol-toml 1.9.1 (BSD-3-Clause), unmodified, parser only.
+Preview: `python3 -m http.server -d site`
