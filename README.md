@@ -17,5 +17,3 @@ key = "public-key"                     # only with "key", visible to everyone
 # contact = "mailto:admin@example.org" # only with "contact"
 # optional: license = "CC-BY-4.0", pages = 1200, updated = 2026-12-01
 ```
-
-Preview: `python3 -m http.server -d site`
