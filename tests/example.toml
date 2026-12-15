@@ -1,0 +1,69 @@
+# Invented wikis for tests and the preview.
+
+[topics]
+ethics = { en = "Ethics", de = "Ethik" }
+logic = { en = "Logic", de = "Logik" }
+botany = { en = "Botany", de = "Botanik" }
+craft = { en = "Crafts", de = "Handwerk" }
+history = { en = "History", de = "Geschichte" }
+
+[[wikis]]
+slug = "old-ethics"
+title = { en = "Ethics of the ancients", de = "Ethik der Antike" }
+summary = { en = "Schools, terms and people of ancient ethics, with sources for every claim.", de = "Schulen, Begriffe und Personen der antiken Ethik, jede Aussage mit Quelle." }
+topics = ["ethics", "history"]
+lang = "de"
+endpoint = "https://one.example.org/mcp"
+access = "key"
+key = "example-key-example-key-example-key"
+license = "CC-BY-4.0"
+pages = 3600
+updated = 2026-12-01
+
+[[wikis]]
+slug = "proofs"
+title = { en = "Proof techniques", de = "Beweistechniken" }
+summary = { en = "How mathematical proofs are built and which technique fits which problem.", de = "Wie mathematische Beweise gebaut sind und welche Technik zu welchem Problem passt." }
+topics = ["logic"]
+lang = "en"
+endpoint = "https://two.example.org/mcp"
+access = "contact"
+contact = "mailto:admin@example.org"
+pages = 420
+updated = 2026-11-12
+
+[[wikis]]
+slug = "meadow"
+title = { en = "Meadow plants", de = "Wiesenpflanzen" }
+summary = { en = "Wild plants of Central European meadows, their habitats and uses.", de = "Wildpflanzen mitteleuropäischer Wiesen, ihre Standorte und Verwendung." }
+topics = ["botany"]
+lang = "de"
+endpoint = "https://three.example.org/mcp"
+access = "key"
+key = "example-key-example-key-example-key"
+license = "CC0-1.0"
+pages = 1150
+updated = 2026-10-03
+
+[[wikis]]
+slug = "dyes"
+title = { en = "Plant dyes", de = "Pflanzenfarben" }
+summary = { en = "Dye plants, mordants and recipes, linked to the trades that used them.", de = "Färberpflanzen, Beizen und Rezepte, verknüpft mit den Gewerken, die sie nutzten." }
+topics = ["botany", "craft", "history"]
+lang = "en"
+endpoint = "https://four.example.org/mcp"
+access = "contact"
+contact = "https://example.org/contact"
+pages = 260
+
+[[wikis]]
+slug = "arguments"
+title = { en = "Moral arguments", de = "Moralische Argumente" }
+summary = { en = "Arguments in ethics, their premises and the objections raised against them.", de = "Argumente der Ethik, ihre Prämissen und die Einwände dagegen." }
+topics = ["ethics", "logic"]
+lang = "en"
+endpoint = "https://five.example.org/mcp"
+access = "key"
+key = "example-key-example-key-example-key"
+pages = 890
+updated = 2026-12-10

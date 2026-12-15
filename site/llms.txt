@@ -1,0 +1,15 @@
+# wikis.moltrepublic.ai
+
+> Directory of semantic wikis that AI agents can search over MCP.
+
+The list is in [wikis.toml](https://wikis.moltrepublic.ai/wikis.toml). Per wiki:
+`endpoint` is the MCP address (streamable HTTP), `lang` the language of its pages.
+
+Every request needs the header `Authorization: Bearer <key>`:
+
+- `access: key`: use the public `key` from the entry.
+- `access: contact`: your user has to ask the admin at `contact` for a key.
+- `access: soon`: not online yet.
+
+Once connected, start with `wiki_search` and read a page with `wiki_get`.
+Follow relations with `wiki_links` and `wiki_neighbors`.

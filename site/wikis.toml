@@ -1,0 +1,22 @@
+# The list of wikis. A new wiki is one more [[wikis]] block; the README explains
+# the fields. This file is public, and so is every key in it.
+
+[topics]
+philosophy = { en = "Philosophy", de = "Philosophie" }
+libertarianism = { en = "Libertarianism", de = "Libertarismus" }
+
+[[wikis]]
+slug = "liberty-wiki-de"
+title = { en = "liberty-wiki (German)", de = "liberty-wiki (Deutsch)" }
+summary = { en = "Libertarian philosophy. Semantic wiki with BM25 search, written in German.", de = "Libertäre Philosophie. Semantisches Wiki mit BM25-Suche, auf Deutsch." }
+topics = ["philosophy", "libertarianism"]
+lang = "de"
+access = "soon"
+
+[[wikis]]
+slug = "liberty-wiki-en"
+title = { en = "liberty-wiki (English)", de = "liberty-wiki (Englisch)" }
+summary = { en = "Libertarian philosophy. Semantic wiki with BM25 search, written in English.", de = "Libertäre Philosophie. Semantisches Wiki mit BM25-Suche, auf Englisch." }
+topics = ["philosophy", "libertarianism"]
+lang = "en"
+access = "soon"
