@@ -151,7 +151,7 @@ fn run(config: &str, out: &str) -> Result<usize, String> {
     let panels: String = c.wikis.iter().map(|w| panel(w, &c)).collect();
     let page = include_str!("template.html")
         .replace("{{icon}}", &BASE64_STANDARD.encode(include_bytes!("icon.png")))
-        .replace("{{logo}}", &BASE64_STANDARD.encode(include_bytes!("logo.jpg")))
+        .replace("{{banner}}", &BASE64_STANDARD.encode(include_bytes!("banner.webp")))
         .replace("{{filters}}", &filters(&c))
         .replace("{{panels}}", &panels);
     fs::write(out, page).map_err(|e| format!("{out}: {e}"))?;
