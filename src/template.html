@@ -20,7 +20,7 @@ button, input { font: inherit; color: inherit; }
 button { border: 0; background: none; color: var(--accent); cursor: pointer; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-header { display: flex; justify-content: space-between; align-items: baseline; padding: 32px 0 24px; }
+header { padding: 32px 0 24px; }
 h1 { font-size: 2rem; line-height: 1.15; margin: 0; }
 main { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
 #filters { position: sticky; top: 24px; }
@@ -37,13 +37,12 @@ ul { list-style: none; padding: 0; margin-bottom: 0; display: flex; flex-wrap: w
 .command { display: flex; margin: 14px 0 6px; background: var(--code); border-radius: 4px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .command button { flex: 0 0 6.5em; }
-footer { padding: 40px 0 28px; font-size: .9rem; }
 @media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; } }
 html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }
 </style>
 </head>
 <body>
-<header><h1>MoltRepublic Wikis</h1><button type="button" id="lang"><span lang="en">Deutsch</span><span lang="de">English</span></button></header>
+<header><h1>MoltRepublic Wikis</h1></header>
 <main>
 <aside id="filters">
 <input type="search" id="q" autocomplete="off" spellcheck="false">
@@ -52,7 +51,6 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 {{panels}}<p id="none" hidden><span lang="en">No wiki found.</span><span lang="de">Kein Wiki gefunden.</span></p>
 </div>
 </main>
-<footer><a href="https://moltrepublic.ai/impressum.html">Impressum</a></footer>
 <script>
 const $ = id => document.getElementById(id);
 const panels = [...document.querySelectorAll('article')];
@@ -76,7 +74,6 @@ function speak(lang) {
   document.documentElement.lang = lang;
   $('q').placeholder = $('q').ariaLabel = lang === 'de' ? 'Suche' : 'Search';
 }
-$('lang').onclick = () => speak(document.documentElement.lang === 'de' ? 'en' : 'de');
 speak(navigator.language.startsWith('de') ? 'de' : 'en');
 
 for (const b of document.querySelectorAll('.command button')) b.onclick = async () => {
