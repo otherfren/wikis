@@ -60,6 +60,7 @@ summary = { en = "Dye plants, mordants and recipes, linked to the trades that us
 topics = ["botany", "craft", "history"]
 lang = "en"
 endpoint = "https://four.example.org/mcp"
+version = "2026-09"
 contact = "https://example.org/contact"
 size_mb = 1.9
 pages = 260

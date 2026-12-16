@@ -27,6 +27,7 @@ struct Wiki {
     summary: Text,
     topics: Vec<String>,
     lang: String,
+    version: String,
     endpoint: Option<String>,
     key: Option<String>,
     contact: Option<String>,
@@ -35,7 +36,6 @@ struct Wiki {
     pages: Option<u32>,
     edges: Option<u32>,
     download: Option<String>,
-    version: Option<String>,
 }
 
 const ACCESS: [(&str, &str, &str); 2] = [("public", "Public", "Öffentlich"), ("private", "Private", "Privat")];
@@ -57,7 +57,7 @@ impl Wiki {
         if self.topics.iter().any(|t| !c.topics.contains_key(t)) {
             return Err("topics: not in [topics]");
         }
-        if self.version.as_ref().is_some_and(|v| v.trim().is_empty()) {
+        if self.version.trim().is_empty() {
             return Err("version: empty");
         }
         // Below 0.05 it would show as 0.0 MB.
@@ -155,18 +155,21 @@ fn metrics(w: &Wiki) -> String {
     if items.is_empty() { items } else { format!("<ul class=\"metrics\">{items}</ul>\n") }
 }
 
+fn pills(items: &[(&str, String)]) -> String {
+    let items: String = items.iter().map(|(kind, text)| format!("<li class=\"{kind}\">{text}</li>")).collect();
+    format!("<ul class=\"tags\">{items}</ul>")
+}
+
 fn panel(w: &Wiki, c: &Config) -> String {
     let lang = &c.languages[&w.lang];
-    let mut facts = vec![("lang", both(&lang.en, &lang.de))];
-    facts.extend(w.topics.iter().map(|t| ("topic", both(&c.topics[t].en, &c.topics[t].de))));
-    facts.extend(w.version.as_deref().map(|v| ("version", esc(v))));
+    let head = [("lang", both(&lang.en, &lang.de)), ("version", esc(&w.version))];
+    let mut facts: Vec<_> = w.topics.iter().map(|t| ("topic", both(&c.topics[t].en, &c.topics[t].de))).collect();
     facts.extend(w.license.as_deref().map(|l| ("license", esc(l))));
     let access = w.access();
     facts.push((access.0, both(access.1, access.2)));
     if w.endpoint.is_none() {
         facts.push(("offline", both("Not online yet", "Noch nicht online")));
     }
-    let facts: String = facts.iter().map(|(kind, f)| format!("<li class=\"{kind}\">{f}</li>")).collect();
 
     let mut connect: String = [("MCP URL", "MCP-URL", &w.endpoint), ("API key", "API-Key", &w.key)]
         .into_iter()
@@ -181,13 +184,15 @@ fn panel(w: &Wiki, c: &Config) -> String {
         );
     }
     format!(
-        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<h2>{}</h2>\n<p>{}</p>\n<ul class=\"tags\">{facts}</ul>\n{connect}{}</article>\n",
+        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<div class=\"title\"><h2>{}</h2>{}</div>\n<p>{}</p>\n{}\n{connect}{}</article>\n",
         w.slug,
         esc(&w.topics.join(" ")),
         esc(&w.lang),
         access.0,
         both(&w.title.en, &w.title.de),
+        pills(&head),
         both(&w.summary.en, &w.summary.de),
+        pills(&facts),
         metrics(w),
     )
 }
@@ -231,9 +236,13 @@ fn main() {
 mod tests {
     use super::*;
 
-    fn page(metrics: &str) -> Result<String, String> {
+    fn page(fields: &str) -> Result<String, String> {
+        bare(&format!("lang = \"en\"\nversion = \"1\"\n{fields}"))
+    }
+
+    fn bare(fields: &str) -> Result<String, String> {
         let text = format!(
-            "[topics]\n[languages]\nen = {{ en = \"English\", de = \"Englisch\" }}\n[[wikis]]\nslug = \"w\"\ntitle = {{ en = \"W\", de = \"W\" }}\nsummary = {{ en = \"S\", de = \"S\" }}\ntopics = []\nlang = \"en\"\n{metrics}"
+            "[topics]\n[languages]\nen = {{ en = \"English\", de = \"Englisch\" }}\n[[wikis]]\nslug = \"w\"\ntitle = {{ en = \"W\", de = \"W\" }}\nsummary = {{ en = \"S\", de = \"S\" }}\ntopics = []\n{fields}"
         );
         let c: Config = toml::from_str(&text).map_err(|e| e.to_string())?;
         c.wikis[0].check(&c)?;
@@ -277,10 +286,15 @@ mod tests {
     #[test]
     fn version_is_free_text() {
         for (v, shown) in [("2026-12-16", "2026-12-16"), ("v1.2 <beta>", "v1.2 &lt;beta&gt;")] {
-            let html = page(&format!("version = \"{v}\"")).unwrap();
+            let html = bare(&format!("lang = \"en\"\nversion = \"{v}\"")).unwrap();
             assert!(html.contains(&format!("<li class=\"version\">{shown}</li>")), "{html}");
         }
-        assert!(!page("").unwrap().contains("version"));
-        assert_eq!(page("version = \" \"").unwrap_err(), "version: empty");
+        assert_eq!(bare("lang = \"en\"\nversion = \" \"").unwrap_err(), "version: empty");
+    }
+
+    #[test]
+    fn lang_and_version_are_required() {
+        assert!(bare("version = \"1\"").unwrap_err().contains("missing field `lang`"));
+        assert!(bare("lang = \"en\"").is_err_and(|e| e.contains("missing field `version`")));
     }
 }
