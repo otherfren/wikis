@@ -32,7 +32,9 @@ struct Wiki {
     key: Option<String>,
     contact: Option<String>,
     license: Option<String>,
+    size_mb: Option<f64>,
     pages: Option<u32>,
+    edges: Option<u32>,
     updated: Option<Datetime>,
 }
 
@@ -54,6 +56,10 @@ impl Wiki {
         }
         if self.topics.iter().any(|t| !c.topics.contains_key(t)) {
             return Err("topics: not in [topics]");
+        }
+        // Below 0.05 it would show as 0.0 MB.
+        if self.size_mb.is_some_and(|mb| !mb.is_finite() || mb < 0.05) {
+            return Err("size_mb: needs at least 0.05");
         }
         match (&self.endpoint, &self.key, &self.contact) {
             (None, None, None) => Ok(()),
@@ -101,11 +107,46 @@ fn filters(c: &Config) -> String {
         + &facet("access", "Access", "Zugang", ACCESS.to_vec())
 }
 
+fn grouped(number: &str, thousands: char, decimal: char) -> String {
+    let (int, frac) = number.split_once('.').unwrap_or((number, ""));
+    let mut s = String::new();
+    for (i, d) in int.chars().enumerate() {
+        if i > 0 && (int.len() - i) % 3 == 0 {
+            s.push(thousands);
+        }
+        s.push(d);
+    }
+    if !frac.is_empty() {
+        s.push(decimal);
+        s += frac;
+    }
+    s
+}
+
+fn metrics(w: &Wiki) -> String {
+    let items: String = [
+        (w.size_mb.map(|mb| format!("{mb:.1}")), "MB", "MB"),
+        (w.pages.map(|n| n.to_string()), "pages", "Seiten"),
+        (w.edges.map(|n| n.to_string()), "edges", "Kanten"),
+    ]
+    .into_iter()
+    .filter_map(|(n, en, de)| {
+        n.map(|n| {
+            format!(
+                "<li><span lang=\"en\"><b>{}</b> {en}</span><span lang=\"de\"><b>{}</b> {de}</span></li>",
+                grouped(&n, ',', '.'),
+                grouped(&n, '.', ',')
+            )
+        })
+    })
+    .collect();
+    if items.is_empty() { items } else { format!("<ul class=\"metrics\">{items}</ul>\n") }
+}
+
 fn panel(w: &Wiki, c: &Config) -> String {
     let lang = &c.languages[&w.lang];
     let mut facts = vec![both(&lang.en, &lang.de)];
     facts.extend(w.topics.iter().map(|t| both(&c.topics[t].en, &c.topics[t].de)));
-    facts.extend(w.pages.map(|n| both(&format!("{n} pages"), &format!("{n} Seiten"))));
     facts.extend(w.updated.map(|d| esc(&d.to_string())));
     facts.extend(w.license.as_deref().map(esc));
     let access = w.access();
@@ -128,13 +169,14 @@ fn panel(w: &Wiki, c: &Config) -> String {
         );
     }
     format!(
-        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<h2>{}</h2>\n<p>{}</p>\n<ul>{facts}</ul>\n{connect}</article>\n",
+        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<h2>{}</h2>\n<p>{}</p>\n<ul>{facts}</ul>\n{}{connect}</article>\n",
         w.slug,
         esc(&w.topics.join(" ")),
         esc(&w.lang),
         access.0,
         both(&w.title.en, &w.title.de),
         both(&w.summary.en, &w.summary.de),
+        metrics(w),
     )
 }
 
@@ -169,6 +211,41 @@ fn main() {
         Err(e) => {
             eprintln!("{e}");
             process::exit(1);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn page(metrics: &str) -> Result<String, String> {
+        let text = format!(
+            "[topics]\n[languages]\nen = {{ en = \"English\", de = \"Englisch\" }}\n[[wikis]]\nslug = \"w\"\ntitle = {{ en = \"W\", de = \"W\" }}\nsummary = {{ en = \"S\", de = \"S\" }}\ntopics = []\nlang = \"en\"\n{metrics}"
+        );
+        let c: Config = toml::from_str(&text).map_err(|e| e.to_string())?;
+        c.wikis[0].check(&c)?;
+        Ok(panel(&c.wikis[0], &c))
+    }
+
+    #[test]
+    fn metrics_in_both_languages() {
+        let html = page("size_mb = 1012.5\npages = 999\nedges = 1234567").unwrap();
+        for s in ["<b>1,012.5</b> MB", "<b>1.012,5</b> MB", "<b>999</b> pages", "<b>999</b> Seiten", "<b>1,234,567</b> edges", "<b>1.234.567</b> Kanten"] {
+            assert!(html.contains(s), "{s} missing in {html}");
+        }
+    }
+
+    #[test]
+    fn missing_metrics_leave_no_row() {
+        assert!(!page("").unwrap().contains("metrics"));
+        assert!(!page("pages = 3").unwrap().contains("edges"));
+    }
+
+    #[test]
+    fn bad_size_is_refused() {
+        for v in ["0.0", "-1.0", "nan", "inf", "0.04"] {
+            assert!(page(&format!("size_mb = {v}")).is_err(), "{v}");
         }
     }
 }

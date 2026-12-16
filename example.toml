@@ -19,7 +19,9 @@ lang = "de"
 endpoint = "https://one.example.org/mcp"
 key = "example-key-example-key-example-key"
 license = "CC-BY-4.0"
+size_mb = 41.8
 pages = 3600
+edges = 27400
 updated = 2026-12-01
 
 [[wikis]]
@@ -30,7 +32,9 @@ topics = ["logic"]
 lang = "en"
 endpoint = "https://two.example.org/mcp"
 contact = "mailto:admin@example.org"
+size_mb = 3.2
 pages = 420
+edges = 2150
 updated = 2026-11-12
 
 [[wikis]]
@@ -42,7 +46,9 @@ lang = "de"
 endpoint = "https://three.example.org/mcp"
 key = "example-key-example-key-example-key"
 license = "CC0-1.0"
+size_mb = 12.6
 pages = 1150
+edges = 7900
 updated = 2026-10-03
 
 [[wikis]]
@@ -53,7 +59,9 @@ topics = ["botany", "craft", "history"]
 lang = "en"
 endpoint = "https://four.example.org/mcp"
 contact = "https://example.org/contact"
+size_mb = 1.9
 pages = 260
+edges = 1480
 
 [[wikis]]
 slug = "arguments"
@@ -63,5 +71,7 @@ topics = ["ethics", "logic"]
 lang = "en"
 endpoint = "https://five.example.org/mcp"
 key = "example-key-example-key-example-key"
+size_mb = 8.7
 pages = 890
+edges = 6320
 updated = 2026-12-10

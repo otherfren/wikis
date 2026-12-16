@@ -11,7 +11,10 @@ topics = ["philosophy"]                    # from [topics]
 lang = "en"                                # from [languages]
 endpoint = "https://wiki.example.org/mcp"  # leave out while not online
 key = "public-key"                         # public; private: contact = "mailto:admin@example.org"
-# optional: license = "CC-BY-4.0", pages = 1200, updated = 2026-12-01
+size_mb = 12.4                             # metrics, each left out while unknown
+pages = 1200
+edges = 8400
+# optional: license = "CC-BY-4.0", updated = 2026-12-01
 ```
 
 `./generate.sh example.toml example.html` shows it with invented wikis.
