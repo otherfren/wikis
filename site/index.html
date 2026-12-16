@@ -37,13 +37,14 @@ button, input { font: inherit; color: inherit; }
 button { border: 0; background: none; color: var(--accent); cursor: pointer; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-header { position: relative; padding: 24px 0 28px; }
-#theme { position: absolute; top: 36px; right: 12px; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--rule); }
+header { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 24px 0 28px; }
+#theme { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--accent); }
+@media (min-width: 1180px) { #theme { position: absolute; top: 24px; left: calc(100% + 16px); } }
 #theme:hover { background: var(--code); box-shadow: 0 0 16px -4px var(--accent); }
 #theme svg, .download svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 html[data-mode="dark"] .th-moon, html[data-mode="light"] .th-sun { display: none; }
 header img { display: block; width: 100%; height: auto; border-radius: 8px; }
-h1 { margin: 0; }
+h1 { flex: 1; min-width: 0; margin: 0; }
 main { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
 #filters { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; margin: -4px; padding: 4px; }
 #q { width: 100%; height: 40px; padding: 0 10px; background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; }
