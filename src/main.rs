@@ -35,16 +35,11 @@ struct Wiki {
     updated: Option<Datetime>,
 }
 
-const ACCESS: [(&str, &str, &str); 3] =
-    [("key", "Public", "Öffentlich"), ("contact", "On request", "Auf Anfrage"), ("soon", "Not online yet", "Noch nicht online")];
+const ACCESS: [(&str, &str, &str); 2] = [("public", "Public", "Öffentlich"), ("private", "Private", "Privat")];
 
 impl Wiki {
-    fn access(&self) -> &'static str {
-        match (&self.endpoint, &self.key) {
-            (None, _) => "soon",
-            (_, Some(_)) => "key",
-            _ => "contact",
-        }
+    fn access(&self) -> (&'static str, &'static str, &'static str) {
+        ACCESS[usize::from(self.key.is_none())]
     }
 
     // Slug, endpoint and key end up in a shell command that visitors paste.
@@ -93,7 +88,7 @@ fn filters(c: &Config) -> String {
     let langs: BTreeSet<&str> = c.wikis.iter().map(|w| w.lang.as_str()).collect();
     facet("topic", "Topic", "Thema", topics.iter().map(|t| (*t, c.topics[*t].en.as_str(), c.topics[*t].de.as_str())).collect())
         + &facet("lang", "Language", "Sprache", langs.iter().map(|l| (*l, c.languages[*l].en.as_str(), c.languages[*l].de.as_str())).collect())
-        + &facet("access", "API key", "API-Key", ACCESS.into_iter().filter(|a| c.wikis.iter().any(|w| w.access() == a.0)).collect())
+        + &facet("access", "Access", "Zugang", ACCESS.to_vec())
 }
 
 fn panel(w: &Wiki, c: &Config) -> String {
@@ -103,8 +98,10 @@ fn panel(w: &Wiki, c: &Config) -> String {
     facts.extend(w.pages.map(|n| both(&format!("{n} pages"), &format!("{n} Seiten"))));
     facts.extend(w.updated.map(|d| esc(&d.to_string())));
     facts.extend(w.license.as_deref().map(esc));
-    if w.access() == "soon" {
-        facts.push(both(ACCESS[2].1, ACCESS[2].2));
+    let access = w.access();
+    facts.push(both(access.1, access.2));
+    if w.endpoint.is_none() {
+        facts.push(both("Not online yet", "Noch nicht online"));
     }
     let facts: String = facts.iter().map(|f| format!("<li>{f}</li>")).collect();
 
@@ -122,7 +119,7 @@ fn panel(w: &Wiki, c: &Config) -> String {
         w.slug,
         esc(&w.topics.join(" ")),
         esc(&w.lang),
-        w.access(),
+        access.0,
         both(&w.title.en, &w.title.de),
         both(&w.summary.en, &w.summary.de),
     )

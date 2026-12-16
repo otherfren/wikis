@@ -10,7 +10,7 @@ summary = { en = "One sentence.", de = "Ein Satz." }
 topics = ["philosophy"]                    # from [topics]
 lang = "en"                                # from [languages]
 endpoint = "https://wiki.example.org/mcp"  # leave out while not online
-key = "public-key"                         # or contact = "mailto:admin@example.org"
+key = "public-key"                         # public; private: contact = "mailto:admin@example.org"
 # optional: license = "CC-BY-4.0", pages = 1200, updated = 2026-12-01
 ```
 
