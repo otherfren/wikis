@@ -72,10 +72,10 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; co
 .copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; }
 .copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
 ul + .copy { margin-top: 14px; }
-.copy a { padding: 5px 12px; }
+.ask { padding: 5px 12px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .copy button { flex: 0 0 6.5em; }
-@media (max-width: 700px) { header img { aspect-ratio: 2.3; object-fit: cover; object-position: 5%; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } .metrics { column-gap: 14px; } .download { flex-basis: 100%; margin-top: 8px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--rule); } .copy { flex-wrap: wrap; } .copy b { flex-basis: 100%; padding-top: 7px; } .copy code { padding-top: 3px; } .copy a { padding-top: 0; } .copy button { flex-basis: 5em; } }
+@media (max-width: 700px) { header img { aspect-ratio: 2.3; object-fit: cover; object-position: 5%; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } .metrics { column-gap: 14px; } .download { flex-basis: 100%; margin-top: 8px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--rule); } .copy { flex-wrap: wrap; } .copy b { flex-basis: 100%; padding-top: 7px; } .copy code { padding-top: 3px; } .ask { padding-top: 0; } .copy button { flex-basis: 5em; } }
 html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }
 </style>
 </head>
@@ -120,7 +120,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <p><span lang="en">Fungi. Semantic wiki with BM25 search.</span><span lang="de">Pilzkunde. Semantisches Wiki mit BM25-Suche.</span></p>
 <ul class="tags"><li class="topic"><span lang="en">Biology</span><span lang="de">Biologie</span></li><li class="private"><span lang="en">Private</span><span lang="de">Privat</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://mycology.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
-<div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><a href="mailto:admin@example.org"><span lang="en">private, contact admin</span><span lang="de">privat, Admin kontaktieren</span></a></div>
+<div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><span class="ask"><span lang="en">private, contact <a href="mailto:admin@example.org">admin</a></span><span lang="de">privat, <a href="mailto:admin@example.org">Admin</a> kontaktieren</span></span></div>
 <ul class="metrics"><li><span lang="en"><b>780</b> pages</span><span lang="de"><b>780</b> Seiten</span></li><li><span lang="en"><b>5,100</b> edges</span><span lang="de"><b>5.100</b> Kanten</span></li><li><span lang="en"><b>6.2</b> MB</span><span lang="de"><b>6,2</b> MB</span></li></ul>
 </article>
 <p id="none" hidden><span lang="en">No wiki found.</span><span lang="de">Kein Wiki gefunden.</span></p>

@@ -177,10 +177,9 @@ fn panel(w: &Wiki, c: &Config) -> String {
         .collect();
     if let Some(m) = &w.contact {
         connect += &format!(
-            "<div class=\"copy\"><b>{}</b><a href=\"{}\">{}</a></div>\n",
+            "<div class=\"copy\"><b>{}</b><span class=\"ask\"><span lang=\"en\">private, contact <a href=\"{m}\">admin</a></span><span lang=\"de\">privat, <a href=\"{m}\">Admin</a> kontaktieren</span></span></div>\n",
             both("API key", "API-Key"),
-            esc(m),
-            both("private, contact admin", "privat, Admin kontaktieren")
+            m = esc(m)
         );
     }
     format!(
@@ -296,5 +295,13 @@ mod tests {
     fn lang_and_version_are_required() {
         assert!(bare("version = \"1\"").unwrap_err().contains("missing field `lang`"));
         assert!(bare("lang = \"en\"").is_err_and(|e| e.contains("missing field `version`")));
+    }
+
+    #[test]
+    fn only_admin_is_the_contact_link() {
+        let html = page("endpoint = \"https://example.org/mcp\"\ncontact = \"mailto:a@example.org\"").unwrap();
+        for s in ["private, contact <a href=\"mailto:a@example.org\">admin</a></span>", "privat, <a href=\"mailto:a@example.org\">Admin</a> kontaktieren</span>"] {
+            assert!(html.contains(s), "{s} missing in {html}");
+        }
     }
 }
