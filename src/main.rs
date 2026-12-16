@@ -127,25 +127,28 @@ fn grouped(number: &str, thousands: char, decimal: char) -> String {
     s
 }
 
+fn metric(n: &str, en: &str, de: &str) -> String {
+    format!(
+        "<span lang=\"en\"><b>{}</b> {en}</span><span lang=\"de\"><b>{}</b> {de}</span>",
+        grouped(n, ',', '.'),
+        grouped(n, '.', ',')
+    )
+}
+
 fn metrics(w: &Wiki) -> String {
-    let mut items: String = [
-        (w.size_mb.map(|mb| format!("{mb:.1}")), "MB", "MB"),
-        (w.pages.map(|n| n.to_string()), "pages", "Seiten"),
-        (w.edges.map(|n| n.to_string()), "edges", "Kanten"),
-    ]
-    .into_iter()
-    .filter_map(|(n, en, de)| {
-        n.map(|n| {
-            format!(
-                "<li><span lang=\"en\"><b>{}</b> {en}</span><span lang=\"de\"><b>{}</b> {de}</span></li>",
-                grouped(&n, ',', '.'),
-                grouped(&n, '.', ',')
-            )
-        })
-    })
-    .collect();
+    let pages = w.pages.map(|n| metric(&n.to_string(), "pages", "Seiten"));
+    let edges = w.edges.map(|n| metric(&n.to_string(), "edges", "Kanten"));
+    let size = w.size_mb.map(|mb| metric(&format!("{mb:.1}"), "MB", "MB"));
+    let mut items: String = pages.into_iter().chain(edges).map(|m| format!("<li>{m}</li>")).collect();
     if let Some(d) = &w.download {
-        items += &format!("<li class=\"download\"><a href=\"{}\">{}</a></li>", esc(d), both("Download raw data", "Rohdaten herunterladen"));
+        items += &format!(
+            "<li class=\"download\"><a href=\"{}\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3v12M7 10l5 5 5-5M4 20h16\"/></svg>{}</a>{}</li>",
+            esc(d),
+            both("Download Source", "Quelldaten herunterladen"),
+            size.unwrap_or_default()
+        );
+    } else if let Some(size) = size {
+        items += &format!("<li>{size}</li>");
     }
     if items.is_empty() { items } else { format!("<ul class=\"metrics\">{items}</ul>\n") }
 }
@@ -261,6 +264,9 @@ mod tests {
         let html = page("download = \"https://example.org/w.tar.gz?a=1&b=2\"").unwrap();
         assert!(html.contains("<li class=\"download\"><a href=\"https://example.org/w.tar.gz?a=1&amp;b=2\">"), "{html}");
         assert!(!page("pages = 3").unwrap().contains("download"));
+        let html = page("size_mb = 2.0\nedges = 5\ndownload = \"https://example.org/w.zip\"").unwrap();
+        assert!(html.contains("</a><span lang=\"en\"><b>2.0</b> MB"), "{html}");
+        assert_eq!(html.matches("<b>2.0</b>").count(), 1);
         for v in ["http://example.org/w.zip", "javascript:alert(1)", "https://", "https://example.org/a b"] {
             assert_eq!(page(&format!("download = \"{v}\"")).unwrap_err(), "download: not a plain https URL");
         }

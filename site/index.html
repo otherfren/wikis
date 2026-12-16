@@ -40,7 +40,7 @@ a { color: var(--accent); }
 header { position: relative; padding: 24px 0 28px; }
 #theme { position: absolute; top: 36px; right: 12px; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--rule); }
 #theme:hover { background: var(--code); box-shadow: 0 0 16px -4px var(--accent); }
-#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#theme svg, .download svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 html[data-mode="dark"] .th-moon, html[data-mode="light"] .th-sun { display: none; }
 header img { display: block; width: 100%; height: auto; border-radius: 8px; }
 h1 { margin: 0; }
@@ -64,7 +64,9 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; co
 .tags .private { --tint: light-dark(#8248b8, #c79bff); }
 .metrics { align-items: center; gap: 2px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; }
 .metrics b { font-size: 1.15rem; color: var(--fg); font-variant-numeric: tabular-nums; }
-.download { padding-left: 28px; border-left: 1px solid var(--rule); }
+.download { display: flex; align-items: center; gap: 14px; padding-left: 28px; border-left: 1px solid var(--rule); }
+.download a { display: inline-flex; align-items: center; gap: 7px; }
+.download svg { width: 17px; height: 17px; }
 .copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; }
 .copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
 ul + .copy { margin-top: 14px; }
@@ -101,7 +103,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <ul class="tags"><li class="lang"><span lang="en">German</span><span lang="de">Deutsch</span></li><li class="topic"><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li class="topic"><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li class="public"><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-de.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
-<ul class="metrics"><li><span lang="en"><b>18.4</b> MB</span><span lang="de"><b>18,4</b> MB</span></li><li><span lang="en"><b>2,100</b> pages</span><span lang="de"><b>2.100</b> Seiten</span></li><li><span lang="en"><b>15,300</b> edges</span><span lang="de"><b>15.300</b> Kanten</span></li><li class="download"><a href="https://liberty-wiki-de.example.org/raw.tar.gz"><span lang="en">Download raw data</span><span lang="de">Rohdaten herunterladen</span></a></li></ul>
+<ul class="metrics"><li><span lang="en"><b>2,100</b> pages</span><span lang="de"><b>2.100</b> Seiten</span></li><li><span lang="en"><b>15,300</b> edges</span><span lang="de"><b>15.300</b> Kanten</span></li><li class="download"><a href="https://liberty-wiki-de.example.org/raw.tar.gz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span lang="en">Download Source</span><span lang="de">Quelldaten herunterladen</span></a><span lang="en"><b>18.4</b> MB</span><span lang="de"><b>18,4</b> MB</span></li></ul>
 </article>
 <article id="liberty-wiki-en" data-topic="philosophy libertarianism" data-lang="en" data-access="public">
 <h2><span lang="en">liberty-wiki (English)</span><span lang="de">liberty-wiki (Englisch)</span></h2>
@@ -109,7 +111,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <ul class="tags"><li class="lang"><span lang="en">English</span><span lang="de">Englisch</span></li><li class="topic"><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li class="topic"><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li class="public"><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-en.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
-<ul class="metrics"><li><span lang="en"><b>16.9</b> MB</span><span lang="de"><b>16,9</b> MB</span></li><li><span lang="en"><b>1,950</b> pages</span><span lang="de"><b>1.950</b> Seiten</span></li><li><span lang="en"><b>14,200</b> edges</span><span lang="de"><b>14.200</b> Kanten</span></li><li class="download"><a href="https://liberty-wiki-en.example.org/raw.tar.gz"><span lang="en">Download raw data</span><span lang="de">Rohdaten herunterladen</span></a></li></ul>
+<ul class="metrics"><li><span lang="en"><b>1,950</b> pages</span><span lang="de"><b>1.950</b> Seiten</span></li><li><span lang="en"><b>14,200</b> edges</span><span lang="de"><b>14.200</b> Kanten</span></li><li class="download"><a href="https://liberty-wiki-en.example.org/raw.tar.gz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span lang="en">Download Source</span><span lang="de">Quelldaten herunterladen</span></a><span lang="en"><b>16.9</b> MB</span><span lang="de"><b>16,9</b> MB</span></li></ul>
 </article>
 <article id="mycology" data-topic="biology" data-lang="en" data-access="private">
 <h2><span lang="en">mycology</span><span lang="de">mycology</span></h2>
@@ -117,7 +119,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <ul class="tags"><li class="lang"><span lang="en">English</span><span lang="de">Englisch</span></li><li class="topic"><span lang="en">Biology</span><span lang="de">Biologie</span></li><li class="private"><span lang="en">Private</span><span lang="de">Privat</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://mycology.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><a href="mailto:admin@example.org"><span lang="en">private, contact admin</span><span lang="de">privat, Admin kontaktieren</span></a></div>
-<ul class="metrics"><li><span lang="en"><b>6.2</b> MB</span><span lang="de"><b>6,2</b> MB</span></li><li><span lang="en"><b>780</b> pages</span><span lang="de"><b>780</b> Seiten</span></li><li><span lang="en"><b>5,100</b> edges</span><span lang="de"><b>5.100</b> Kanten</span></li></ul>
+<ul class="metrics"><li><span lang="en"><b>780</b> pages</span><span lang="de"><b>780</b> Seiten</span></li><li><span lang="en"><b>5,100</b> edges</span><span lang="de"><b>5.100</b> Kanten</span></li><li><span lang="en"><b>6.2</b> MB</span><span lang="de"><b>6,2</b> MB</span></li></ul>
 </article>
 <p id="none" hidden><span lang="en">No wiki found.</span><span lang="de">Kein Wiki gefunden.</span></p>
 </div>

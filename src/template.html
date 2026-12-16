@@ -40,7 +40,7 @@ a { color: var(--accent); }
 header { position: relative; padding: 24px 0 28px; }
 #theme { position: absolute; top: 36px; right: 12px; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--rule); }
 #theme:hover { background: var(--code); box-shadow: 0 0 16px -4px var(--accent); }
-#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#theme svg, .download svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 html[data-mode="dark"] .th-moon, html[data-mode="light"] .th-sun { display: none; }
 header img { display: block; width: 100%; height: auto; border-radius: 8px; }
 h1 { margin: 0; }
@@ -64,7 +64,9 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; co
 .tags .private { --tint: light-dark(#8248b8, #c79bff); }
 .metrics { align-items: center; gap: 2px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; }
 .metrics b { font-size: 1.15rem; color: var(--fg); font-variant-numeric: tabular-nums; }
-.download { padding-left: 28px; border-left: 1px solid var(--rule); }
+.download { display: flex; align-items: center; gap: 14px; padding-left: 28px; border-left: 1px solid var(--rule); }
+.download a { display: inline-flex; align-items: center; gap: 7px; }
+.download svg { width: 17px; height: 17px; }
 .copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; }
 .copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
 ul + .copy { margin-top: 14px; }
