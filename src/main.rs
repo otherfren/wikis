@@ -169,7 +169,7 @@ fn panel(w: &Wiki, c: &Config) -> String {
         );
     }
     format!(
-        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<h2>{}</h2>\n<p>{}</p>\n<ul>{facts}</ul>\n{}{connect}</article>\n",
+        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<h2>{}</h2>\n<p>{}</p>\n<ul class=\"tags\">{facts}</ul>\n{connect}{}</article>\n",
         w.slug,
         esc(&w.topics.join(" ")),
         esc(&w.lang),
