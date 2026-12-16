@@ -48,7 +48,7 @@ main { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; al
 #filters { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; margin: -4px; padding: 4px; }
 #q { width: 100%; height: 40px; padding: 0 10px; background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; }
 fieldset { border: 0; padding: 0; margin: 20px 0 0; }
-legend { padding: 0 0 4px; font-weight: 700; }
+legend { padding: 0 0 4px; font-weight: 700; color: var(--accent); }
 fieldset label { display: flex; align-items: center; gap: 9px; padding: 2px 0; cursor: pointer; }
 fieldset input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 article + article { margin-top: 16px; }
@@ -57,7 +57,11 @@ h2 { font-size: 1.3rem; line-height: 1.2; margin: 0 0 4px; }
 p { margin: 0; }
 ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; color: var(--soft); }
 .tags { gap: 6px; margin-top: 10px; font-size: .8rem; }
-.tags li { padding: 2px 11px; background: var(--code); border: 1px solid var(--rule); border-radius: 999px; }
+.tags li { --tint: var(--soft); padding: 2px 11px; color: color-mix(in srgb, var(--tint) 70%, var(--fg)); background: color-mix(in srgb, var(--tint) 11%, transparent); border: 1px solid color-mix(in srgb, var(--tint) 35%, transparent); border-radius: 999px; }
+.tags .topic { --tint: var(--accent); }
+.tags .lang { --tint: light-dark(#0e7c93, #22d3ee); }
+.tags .public { --tint: light-dark(#2e7d43, #5fd68a); }
+.tags .private { --tint: light-dark(#8248b8, #c79bff); }
 .metrics { gap: 2px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; }
 .metrics b { font-size: 1.15rem; color: var(--fg); font-variant-numeric: tabular-nums; }
 .copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; }
@@ -93,7 +97,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <article id="liberty-wiki-de" data-topic="philosophy libertarianism" data-lang="de" data-access="public">
 <h2><span lang="en">liberty-wiki (German)</span><span lang="de">liberty-wiki (Deutsch)</span></h2>
 <p><span lang="en">Libertarian philosophy. Semantic wiki with BM25 search.</span><span lang="de">Libertäre Philosophie. Semantisches Wiki mit BM25-Suche.</span></p>
-<ul class="tags"><li><span lang="en">German</span><span lang="de">Deutsch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
+<ul class="tags"><li class="lang"><span lang="en">German</span><span lang="de">Deutsch</span></li><li class="topic"><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li class="topic"><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li class="public"><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-de.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <ul class="metrics"><li><span lang="en"><b>18.4</b> MB</span><span lang="de"><b>18,4</b> MB</span></li><li><span lang="en"><b>2,100</b> pages</span><span lang="de"><b>2.100</b> Seiten</span></li><li><span lang="en"><b>15,300</b> edges</span><span lang="de"><b>15.300</b> Kanten</span></li></ul>
@@ -101,7 +105,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <article id="liberty-wiki-en" data-topic="philosophy libertarianism" data-lang="en" data-access="public">
 <h2><span lang="en">liberty-wiki (English)</span><span lang="de">liberty-wiki (Englisch)</span></h2>
 <p><span lang="en">Libertarian philosophy. Semantic wiki with BM25 search.</span><span lang="de">Libertäre Philosophie. Semantisches Wiki mit BM25-Suche.</span></p>
-<ul class="tags"><li><span lang="en">English</span><span lang="de">Englisch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
+<ul class="tags"><li class="lang"><span lang="en">English</span><span lang="de">Englisch</span></li><li class="topic"><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li class="topic"><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li class="public"><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-en.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <ul class="metrics"><li><span lang="en"><b>16.9</b> MB</span><span lang="de"><b>16,9</b> MB</span></li><li><span lang="en"><b>1,950</b> pages</span><span lang="de"><b>1.950</b> Seiten</span></li><li><span lang="en"><b>14,200</b> edges</span><span lang="de"><b>14.200</b> Kanten</span></li></ul>
@@ -109,7 +113,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <article id="mycology" data-topic="biology" data-lang="en" data-access="private">
 <h2><span lang="en">mycology</span><span lang="de">mycology</span></h2>
 <p><span lang="en">Fungi. Semantic wiki with BM25 search.</span><span lang="de">Pilzkunde. Semantisches Wiki mit BM25-Suche.</span></p>
-<ul class="tags"><li><span lang="en">English</span><span lang="de">Englisch</span></li><li><span lang="en">Biology</span><span lang="de">Biologie</span></li><li><span lang="en">Private</span><span lang="de">Privat</span></li></ul>
+<ul class="tags"><li class="lang"><span lang="en">English</span><span lang="de">Englisch</span></li><li class="topic"><span lang="en">Biology</span><span lang="de">Biologie</span></li><li class="private"><span lang="en">Private</span><span lang="de">Privat</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://mycology.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><a href="mailto:admin@example.org"><span lang="en">private, contact admin</span><span lang="de">privat, Admin kontaktieren</span></a></div>
 <ul class="metrics"><li><span lang="en"><b>6.2</b> MB</span><span lang="de"><b>6,2</b> MB</span></li><li><span lang="en"><b>780</b> pages</span><span lang="de"><b>780</b> Seiten</span></li><li><span lang="en"><b>5,100</b> edges</span><span lang="de"><b>5.100</b> Kanten</span></li></ul>

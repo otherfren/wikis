@@ -145,16 +145,16 @@ fn metrics(w: &Wiki) -> String {
 
 fn panel(w: &Wiki, c: &Config) -> String {
     let lang = &c.languages[&w.lang];
-    let mut facts = vec![both(&lang.en, &lang.de)];
-    facts.extend(w.topics.iter().map(|t| both(&c.topics[t].en, &c.topics[t].de)));
-    facts.extend(w.updated.map(|d| esc(&d.to_string())));
-    facts.extend(w.license.as_deref().map(esc));
+    let mut facts = vec![("lang", both(&lang.en, &lang.de))];
+    facts.extend(w.topics.iter().map(|t| ("topic", both(&c.topics[t].en, &c.topics[t].de))));
+    facts.extend(w.updated.map(|d| ("updated", esc(&d.to_string()))));
+    facts.extend(w.license.as_deref().map(|l| ("license", esc(l))));
     let access = w.access();
-    facts.push(both(access.1, access.2));
+    facts.push((access.0, both(access.1, access.2)));
     if w.endpoint.is_none() {
-        facts.push(both("Not online yet", "Noch nicht online"));
+        facts.push(("offline", both("Not online yet", "Noch nicht online")));
     }
-    let facts: String = facts.iter().map(|f| format!("<li>{f}</li>")).collect();
+    let facts: String = facts.iter().map(|(kind, f)| format!("<li class=\"{kind}\">{f}</li>")).collect();
 
     let mut connect: String = [("MCP URL", "MCP-URL", &w.endpoint), ("API key", "API-Key", &w.key)]
         .into_iter()
