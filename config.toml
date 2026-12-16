@@ -14,6 +14,9 @@ title = { en = "liberty-wiki (German)", de = "liberty-wiki (Deutsch)" }
 summary = { en = "Libertarian philosophy. Semantic wiki with BM25 search.", de = "Libertäre Philosophie. Semantisches Wiki mit BM25-Suche." }
 topics = ["philosophy", "libertarianism"]
 lang = "de"
+size_mb = 18.4  # TODO real metrics
+pages = 2100
+edges = 15300
 endpoint = "https://liberty-wiki-de.example.org/mcp"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
 
@@ -23,6 +26,9 @@ title = { en = "liberty-wiki (English)", de = "liberty-wiki (Englisch)" }
 summary = { en = "Libertarian philosophy. Semantic wiki with BM25 search.", de = "Libertäre Philosophie. Semantisches Wiki mit BM25-Suche." }
 topics = ["philosophy", "libertarianism"]
 lang = "en"
+size_mb = 16.9  # TODO real metrics
+pages = 1950
+edges = 14200
 endpoint = "https://liberty-wiki-en.example.org/mcp"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
 
@@ -32,5 +38,8 @@ title = { en = "mycology", de = "mycology" }
 summary = { en = "Fungi. Semantic wiki with BM25 search.", de = "Pilzkunde. Semantisches Wiki mit BM25-Suche." }
 topics = ["biology"]
 lang = "en"
+size_mb = 6.2  # TODO real metrics
+pages = 780
+edges = 5100
 endpoint = "https://mycology.example.org/mcp"  # TODO real address
 contact = "mailto:admin@example.org"  # TODO real contact
