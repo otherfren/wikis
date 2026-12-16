@@ -23,7 +23,7 @@ license = "CC-BY-4.0"
 size_mb = 41.8
 pages = 3600
 edges = 27400
-updated = 2026-12-01
+version = "2026-12-01"
 
 [[wikis]]
 slug = "proofs"
@@ -36,7 +36,7 @@ contact = "mailto:admin@example.org"
 size_mb = 3.2
 pages = 420
 edges = 2150
-updated = 2026-11-12
+version = "v1.4"
 
 [[wikis]]
 slug = "meadow"
@@ -51,7 +51,7 @@ license = "CC0-1.0"
 size_mb = 12.6
 pages = 1150
 edges = 7900
-updated = 2026-10-03
+version = "2026-10-03"
 
 [[wikis]]
 slug = "dyes"
@@ -77,4 +77,4 @@ key = "example-key-example-key-example-key"
 size_mb = 8.7
 pages = 890
 edges = 6320
-updated = 2026-12-10
+version = "2026-12-10"

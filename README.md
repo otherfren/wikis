@@ -15,7 +15,8 @@ size_mb = 12.4                             # metrics, each left out while unknow
 pages = 1200
 edges = 8400
 download = "https://wiki.example.org/raw.tar.gz"  # raw data, optional
-# optional: license = "CC-BY-4.0", updated = 2026-12-01
+version = "2026-12-16"                     # free text, optional
+# optional: license = "CC-BY-4.0"
 ```
 
 `./generate.sh example.toml example.html` shows it with invented wikis.

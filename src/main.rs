@@ -2,7 +2,6 @@ use base64::prelude::{Engine, BASE64_STANDARD};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::{env, fs, process};
-use toml::value::Datetime;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -36,7 +35,7 @@ struct Wiki {
     pages: Option<u32>,
     edges: Option<u32>,
     download: Option<String>,
-    updated: Option<Datetime>,
+    version: Option<String>,
 }
 
 const ACCESS: [(&str, &str, &str); 2] = [("public", "Public", "Öffentlich"), ("private", "Private", "Privat")];
@@ -57,6 +56,9 @@ impl Wiki {
         }
         if self.topics.iter().any(|t| !c.topics.contains_key(t)) {
             return Err("topics: not in [topics]");
+        }
+        if self.version.as_ref().is_some_and(|v| v.trim().is_empty()) {
+            return Err("version: empty");
         }
         // Below 0.05 it would show as 0.0 MB.
         if self.size_mb.is_some_and(|mb| !mb.is_finite() || mb < 0.05) {
@@ -157,7 +159,7 @@ fn panel(w: &Wiki, c: &Config) -> String {
     let lang = &c.languages[&w.lang];
     let mut facts = vec![("lang", both(&lang.en, &lang.de))];
     facts.extend(w.topics.iter().map(|t| ("topic", both(&c.topics[t].en, &c.topics[t].de))));
-    facts.extend(w.updated.map(|d| ("updated", esc(&d.to_string()))));
+    facts.extend(w.version.as_deref().map(|v| ("version", esc(v))));
     facts.extend(w.license.as_deref().map(|l| ("license", esc(l))));
     let access = w.access();
     facts.push((access.0, both(access.1, access.2)));
@@ -270,5 +272,15 @@ mod tests {
         for v in ["http://example.org/w.zip", "javascript:alert(1)", "https://", "https://example.org/a b"] {
             assert_eq!(page(&format!("download = \"{v}\"")).unwrap_err(), "download: not a plain https URL");
         }
+    }
+
+    #[test]
+    fn version_is_free_text() {
+        for (v, shown) in [("2026-12-16", "2026-12-16"), ("v1.2 <beta>", "v1.2 &lt;beta&gt;")] {
+            let html = page(&format!("version = \"{v}\"")).unwrap();
+            assert!(html.contains(&format!("<li class=\"version\">{shown}</li>")), "{html}");
+        }
+        assert!(!page("").unwrap().contains("version"));
+        assert_eq!(page("version = \" \"").unwrap_err(), "version: empty");
     }
 }
