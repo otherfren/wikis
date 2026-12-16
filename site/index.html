@@ -23,7 +23,7 @@ a { color: var(--accent); }
 header { padding: 32px 0 24px; }
 h1 { font-size: 2rem; line-height: 1.15; margin: 0; }
 main { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
-#filters { position: sticky; top: 24px; }
+#filters { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; margin: -4px; padding: 4px; }
 #q { width: 100%; height: 40px; padding: 0 10px; background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; }
 fieldset { border: 0; padding: 0; margin: 20px 0 0; }
 legend { padding: 0 0 4px; font-weight: 700; }
@@ -40,7 +40,7 @@ ul + .copy { margin-top: 14px; }
 .copy a { padding: 5px 12px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .copy button { flex: 0 0 6.5em; }
-@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; } }
+@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } }
 html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }
 </style>
 </head>
