@@ -1,3 +1,4 @@
+use base64::prelude::{Engine, BASE64_STANDARD};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::{env, fs, process};
@@ -148,7 +149,11 @@ fn run(config: &str, out: &str) -> Result<usize, String> {
         }
     }
     let panels: String = c.wikis.iter().map(|w| panel(w, &c)).collect();
-    let page = include_str!("template.html").replace("{{filters}}", &filters(&c)).replace("{{panels}}", &panels);
+    let page = include_str!("template.html")
+        .replace("{{icon}}", &BASE64_STANDARD.encode(include_bytes!("icon.png")))
+        .replace("{{logo}}", &BASE64_STANDARD.encode(include_bytes!("logo.jpg")))
+        .replace("{{filters}}", &filters(&c))
+        .replace("{{panels}}", &panels);
     fs::write(out, page).map_err(|e| format!("{out}: {e}"))?;
     Ok(c.wikis.len())
 }
