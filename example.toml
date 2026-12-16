@@ -17,6 +17,7 @@ summary = { en = "Schools, terms and people of ancient ethics, with sources for 
 topics = ["ethics", "history"]
 lang = "de"
 endpoint = "https://one.example.org/mcp"
+download = "https://one.example.org/raw.tar.gz"
 key = "example-key-example-key-example-key"
 license = "CC-BY-4.0"
 size_mb = 41.8
@@ -44,6 +45,7 @@ summary = { en = "Wild plants of Central European meadows, their habitats and us
 topics = ["botany"]
 lang = "de"
 endpoint = "https://three.example.org/mcp"
+download = "https://three.example.org/raw.tar.gz"
 key = "example-key-example-key-example-key"
 license = "CC0-1.0"
 size_mb = 12.6
@@ -70,6 +72,7 @@ summary = { en = "Arguments in ethics, their premises and the objections raised 
 topics = ["ethics", "logic"]
 lang = "en"
 endpoint = "https://five.example.org/mcp"
+download = "https://five.example.org/raw.tar.gz"
 key = "example-key-example-key-example-key"
 size_mb = 8.7
 pages = 890

@@ -14,6 +14,7 @@ key = "public-key"                         # public; private: contact = "mailto:
 size_mb = 12.4                             # metrics, each left out while unknown
 pages = 1200
 edges = 8400
+download = "https://wiki.example.org/raw.tar.gz"  # raw data, optional
 # optional: license = "CC-BY-4.0", updated = 2026-12-01
 ```
 

@@ -35,6 +35,7 @@ struct Wiki {
     size_mb: Option<f64>,
     pages: Option<u32>,
     edges: Option<u32>,
+    download: Option<String>,
     updated: Option<Datetime>,
 }
 
@@ -60,6 +61,9 @@ impl Wiki {
         // Below 0.05 it would show as 0.0 MB.
         if self.size_mb.is_some_and(|mb| !mb.is_finite() || mb < 0.05) {
             return Err("size_mb: needs at least 0.05");
+        }
+        if self.download.as_ref().is_some_and(|d| !d.strip_prefix("https://").is_some_and(|r| only(r, ".-_~/:%?=&+"))) {
+            return Err("download: not a plain https URL");
         }
         match (&self.endpoint, &self.key, &self.contact) {
             (None, None, None) => Ok(()),
@@ -124,7 +128,7 @@ fn grouped(number: &str, thousands: char, decimal: char) -> String {
 }
 
 fn metrics(w: &Wiki) -> String {
-    let items: String = [
+    let mut items: String = [
         (w.size_mb.map(|mb| format!("{mb:.1}")), "MB", "MB"),
         (w.pages.map(|n| n.to_string()), "pages", "Seiten"),
         (w.edges.map(|n| n.to_string()), "edges", "Kanten"),
@@ -140,6 +144,9 @@ fn metrics(w: &Wiki) -> String {
         })
     })
     .collect();
+    if let Some(d) = &w.download {
+        items += &format!("<li class=\"download\"><a href=\"{}\">{}</a></li>", esc(d), both("Download raw data", "Rohdaten herunterladen"));
+    }
     if items.is_empty() { items } else { format!("<ul class=\"metrics\">{items}</ul>\n") }
 }
 
@@ -246,6 +253,16 @@ mod tests {
     fn bad_size_is_refused() {
         for v in ["0.0", "-1.0", "nan", "inf", "0.04"] {
             assert!(page(&format!("size_mb = {v}")).is_err(), "{v}");
+        }
+    }
+
+    #[test]
+    fn download_link() {
+        let html = page("download = \"https://example.org/w.tar.gz?a=1&b=2\"").unwrap();
+        assert!(html.contains("<li class=\"download\"><a href=\"https://example.org/w.tar.gz?a=1&amp;b=2\">"), "{html}");
+        assert!(!page("pages = 3").unwrap().contains("download"));
+        for v in ["http://example.org/w.zip", "javascript:alert(1)", "https://", "https://example.org/a b"] {
+            assert_eq!(page(&format!("download = \"{v}\"")).unwrap_err(), "download: not a plain https URL");
         }
     }
 }

@@ -17,6 +17,7 @@ lang = "de"
 size_mb = 18.4  # TODO real metrics
 pages = 2100
 edges = 15300
+download = "https://liberty-wiki-de.example.org/raw.tar.gz"  # TODO real address
 endpoint = "https://liberty-wiki-de.example.org/mcp"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
 
@@ -29,6 +30,7 @@ lang = "en"
 size_mb = 16.9  # TODO real metrics
 pages = 1950
 edges = 14200
+download = "https://liberty-wiki-en.example.org/raw.tar.gz"  # TODO real address
 endpoint = "https://liberty-wiki-en.example.org/mcp"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
 

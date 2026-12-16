@@ -62,15 +62,16 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; co
 .tags .lang { --tint: light-dark(#0e7c93, #22d3ee); }
 .tags .public { --tint: light-dark(#2e7d43, #5fd68a); }
 .tags .private { --tint: light-dark(#8248b8, #c79bff); }
-.metrics { gap: 2px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; }
+.metrics { align-items: center; gap: 2px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; }
 .metrics b { font-size: 1.15rem; color: var(--fg); font-variant-numeric: tabular-nums; }
+.download { padding-left: 28px; border-left: 1px solid var(--rule); }
 .copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; }
 .copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
 ul + .copy { margin-top: 14px; }
 .copy a { padding: 5px 12px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .copy button { flex: 0 0 6.5em; }
-@media (max-width: 700px) { header img { aspect-ratio: 2.3; object-fit: cover; object-position: 5%; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } .metrics { column-gap: 14px; } .copy { flex-wrap: wrap; } .copy b { flex-basis: 100%; padding-top: 7px; } .copy code { padding-top: 3px; } .copy a { padding-top: 0; } .copy button { flex-basis: 5em; } }
+@media (max-width: 700px) { header img { aspect-ratio: 2.3; object-fit: cover; object-position: 5%; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } .metrics { column-gap: 14px; } .download { flex-basis: 100%; margin-top: 8px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--rule); } .copy { flex-wrap: wrap; } .copy b { flex-basis: 100%; padding-top: 7px; } .copy code { padding-top: 3px; } .copy a { padding-top: 0; } .copy button { flex-basis: 5em; } }
 html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }
 </style>
 </head>
