@@ -34,9 +34,12 @@ article { padding: 18px 22px; background: var(--panel); border: 1px solid var(--
 h2 { font-size: 1.3rem; line-height: 1.2; margin: 0 0 4px; }
 p { margin: 0; }
 ul { list-style: none; padding: 0; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; font-size: .9rem; color: var(--soft); }
-.command { display: flex; margin: 14px 0 6px; background: var(--code); border-radius: 4px; }
+.copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border-radius: 4px; }
+.copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
+ul + .copy { margin-top: 14px; }
+article > a { display: inline-block; margin-top: 8px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.command button { flex: 0 0 6.5em; }
+.copy button { flex: 0 0 6.5em; }
 @media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; } }
 html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }
 </style>
@@ -60,15 +63,19 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 </fieldset>
 </aside>
 <div id="panels">
-<article id="liberty-wiki-de" data-topic="philosophy libertarianism" data-lang="de" data-access="private">
+<article id="liberty-wiki-de" data-topic="philosophy libertarianism" data-lang="de" data-access="public">
 <h2><span lang="en">liberty-wiki (German)</span><span lang="de">liberty-wiki (Deutsch)</span></h2>
 <p><span lang="en">Libertarian philosophy. Semantic wiki with BM25 search.</span><span lang="de">Libertäre Philosophie. Semantisches Wiki mit BM25-Suche.</span></p>
-<ul><li><span lang="en">German</span><span lang="de">Deutsch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Private</span><span lang="de">Privat</span></li><li><span lang="en">Not online yet</span><span lang="de">Noch nicht online</span></li></ul>
+<ul><li><span lang="en">German</span><span lang="de">Deutsch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
+<div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-de.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
+<div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 </article>
-<article id="liberty-wiki-en" data-topic="philosophy libertarianism" data-lang="en" data-access="private">
+<article id="liberty-wiki-en" data-topic="philosophy libertarianism" data-lang="en" data-access="public">
 <h2><span lang="en">liberty-wiki (English)</span><span lang="de">liberty-wiki (Englisch)</span></h2>
 <p><span lang="en">Libertarian philosophy. Semantic wiki with BM25 search.</span><span lang="de">Libertäre Philosophie. Semantisches Wiki mit BM25-Suche.</span></p>
-<ul><li><span lang="en">English</span><span lang="de">Englisch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Private</span><span lang="de">Privat</span></li><li><span lang="en">Not online yet</span><span lang="de">Noch nicht online</span></li></ul>
+<ul><li><span lang="en">English</span><span lang="de">Englisch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
+<div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-en.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
+<div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 </article>
 <p id="none" hidden><span lang="en">No wiki found.</span><span lang="de">Kein Wiki gefunden.</span></p>
 </div>
@@ -98,7 +105,7 @@ function speak(lang) {
 }
 speak(navigator.language.startsWith('de') ? 'de' : 'en');
 
-for (const b of document.querySelectorAll('.command button')) b.onclick = async () => {
+for (const b of document.querySelectorAll('.copy button')) b.onclick = async () => {
   const code = b.previousElementSibling, label = [...b.childNodes];
   try { await navigator.clipboard.writeText(code.textContent); b.textContent = '✓'; }
   catch { getSelection().selectAllChildren(code); return; }

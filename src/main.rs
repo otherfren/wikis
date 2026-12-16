@@ -42,7 +42,7 @@ impl Wiki {
         ACCESS[usize::from(self.key.is_none())]
     }
 
-    // Slug, endpoint and key end up in a shell command that visitors paste.
+    // Visitors paste endpoint and key into shells and configs.
     fn check(&self, c: &Config) -> Result<(), &'static str> {
         let only = |s: &str, extra: &str| !s.is_empty() && s.chars().all(|c| c.is_ascii_alphanumeric() || extra.contains(c));
         if !only(&self.slug, "-") || self.slug.starts_with('-') {
@@ -75,6 +75,15 @@ fn both(en: &str, de: &str) -> String {
     format!(r#"<span lang="en">{}</span><span lang="de">{}</span>"#, esc(en), esc(de))
 }
 
+fn copy_row(en: &str, de: &str, value: &str) -> String {
+    format!(
+        "<div class=\"copy\"><b>{}</b><code>{}</code><button type=\"button\">{}</button></div>\n",
+        both(en, de),
+        esc(value),
+        both("Copy", "Kopieren")
+    )
+}
+
 fn facet(name: &str, en: &str, de: &str, values: Vec<(&str, &str, &str)>) -> String {
     let boxes: String = values
         .iter()
@@ -105,12 +114,10 @@ fn panel(w: &Wiki, c: &Config) -> String {
     }
     let facts: String = facts.iter().map(|f| format!("<li>{f}</li>")).collect();
 
-    let mut connect = String::new();
-    if let Some(e) = &w.endpoint {
-        let key = w.key.as_deref().unwrap_or("YOUR_KEY");
-        let cmd = format!("claude mcp add --transport http {} {e} --header \"Authorization: Bearer {key}\"", w.slug);
-        connect = format!("<div class=\"command\"><code>{}</code><button type=\"button\">{}</button></div>\n", esc(&cmd), both("Copy", "Kopieren"));
-    }
+    let mut connect: String = [("MCP URL", "MCP-URL", &w.endpoint), ("API key", "API-Key", &w.key)]
+        .into_iter()
+        .filter_map(|(en, de, v)| v.as_ref().map(|v| copy_row(en, de, v)))
+        .collect();
     if let Some(m) = &w.contact {
         connect += &format!("<a href=\"{}\">{}</a>\n", esc(m), both("Ask the admin for a key", "Key beim Admin anfragen"));
     }
