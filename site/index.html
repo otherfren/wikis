@@ -37,7 +37,7 @@ ul { list-style: none; padding: 0; margin-bottom: 0; display: flex; flex-wrap: w
 .copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border-radius: 4px; }
 .copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
 ul + .copy { margin-top: 14px; }
-article > a { display: inline-block; margin-top: 8px; }
+.copy a { padding: 5px 12px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .copy button { flex: 0 0 6.5em; }
 @media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; } }
@@ -50,6 +50,7 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <aside id="filters">
 <input type="search" id="q" autocomplete="off" spellcheck="false">
 <fieldset><legend><span lang="en">Topic</span><span lang="de">Thema</span></legend>
+<label><input type="checkbox" name="topic" value="biology"><span lang="en">Biology</span><span lang="de">Biologie</span></label>
 <label><input type="checkbox" name="topic" value="libertarianism"><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></label>
 <label><input type="checkbox" name="topic" value="philosophy"><span lang="en">Philosophy</span><span lang="de">Philosophie</span></label>
 </fieldset>
@@ -76,6 +77,13 @@ html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none
 <ul><li><span lang="en">English</span><span lang="de">Englisch</span></li><li><span lang="en">Philosophy</span><span lang="de">Philosophie</span></li><li><span lang="en">Libertarianism</span><span lang="de">Libertarismus</span></li><li><span lang="en">Public</span><span lang="de">Öffentlich</span></li></ul>
 <div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://liberty-wiki-en.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
 <div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><code>PLACEHOLDER-KEY</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
+</article>
+<article id="mycology" data-topic="biology" data-lang="en" data-access="private">
+<h2><span lang="en">mycology</span><span lang="de">mycology</span></h2>
+<p><span lang="en">Fungi. Semantic wiki with BM25 search.</span><span lang="de">Pilzkunde. Semantisches Wiki mit BM25-Suche.</span></p>
+<ul><li><span lang="en">English</span><span lang="de">Englisch</span></li><li><span lang="en">Biology</span><span lang="de">Biologie</span></li><li><span lang="en">Private</span><span lang="de">Privat</span></li></ul>
+<div class="copy"><b><span lang="en">MCP URL</span><span lang="de">MCP-URL</span></b><code>https://mycology.example.org/mcp</code><button type="button"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></div>
+<div class="copy"><b><span lang="en">API key</span><span lang="de">API-Key</span></b><a href="mailto:admin@example.org"><span lang="en">private, contact admin</span><span lang="de">privat, Admin kontaktieren</span></a></div>
 </article>
 <p id="none" hidden><span lang="en">No wiki found.</span><span lang="de">Kein Wiki gefunden.</span></p>
 </div>

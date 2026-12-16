@@ -119,7 +119,12 @@ fn panel(w: &Wiki, c: &Config) -> String {
         .filter_map(|(en, de, v)| v.as_ref().map(|v| copy_row(en, de, v)))
         .collect();
     if let Some(m) = &w.contact {
-        connect += &format!("<a href=\"{}\">{}</a>\n", esc(m), both("Ask the admin for a key", "Key beim Admin anfragen"));
+        connect += &format!(
+            "<div class=\"copy\"><b>{}</b><a href=\"{}\">{}</a></div>\n",
+            both("API key", "API-Key"),
+            esc(m),
+            both("private, contact admin", "privat, Admin kontaktieren")
+        );
     }
     format!(
         "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<h2>{}</h2>\n<p>{}</p>\n<ul>{facts}</ul>\n{connect}</article>\n",

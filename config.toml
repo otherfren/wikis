@@ -2,6 +2,7 @@
 [topics]
 philosophy = { en = "Philosophy", de = "Philosophie" }
 libertarianism = { en = "Libertarianism", de = "Libertarismus" }
+biology = { en = "Biology", de = "Biologie" }
 
 [languages]
 de = { en = "German", de = "Deutsch" }
@@ -24,3 +25,12 @@ topics = ["philosophy", "libertarianism"]
 lang = "en"
 endpoint = "https://liberty-wiki-en.example.org/mcp"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
+
+[[wikis]]
+slug = "mycology"
+title = { en = "mycology", de = "mycology" }
+summary = { en = "Fungi. Semantic wiki with BM25 search.", de = "Pilzkunde. Semantisches Wiki mit BM25-Suche." }
+topics = ["biology"]
+lang = "en"
+endpoint = "https://mycology.example.org/mcp"  # TODO real address
+contact = "mailto:admin@example.org"  # TODO real contact
