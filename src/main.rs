@@ -88,6 +88,16 @@ fn both(en: &str, de: &str) -> String {
     format!(r#"<span lang="en">{}</span><span lang="de">{}</span>"#, esc(en), esc(de))
 }
 
+// In the wiki's own language; the visitor's only where no such text exists.
+fn own(tag: &str, lang: &str, t: &Text) -> String {
+    let text = match lang {
+        "en" => &t.en,
+        "de" => &t.de,
+        _ => return format!("<{tag}>{}</{tag}>", both(&t.en, &t.de)),
+    };
+    format!("<{tag} lang=\"{lang}\">{}</{tag}>", esc(text))
+}
+
 fn copy_row(en: &str, de: &str, value: &str) -> String {
     format!(
         "<div class=\"copy\"><b>{}</b><code>{}</code><button type=\"button\">{}</button></div>\n",
@@ -183,14 +193,14 @@ fn panel(w: &Wiki, c: &Config) -> String {
         );
     }
     format!(
-        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<div class=\"title\"><h2>{}</h2>{}</div>\n<p>{}</p>\n{}\n{connect}{}</article>\n",
+        "<article id=\"{}\" data-topic=\"{}\" data-lang=\"{}\" data-access=\"{}\">\n<div class=\"title\">{}{}</div>\n{}\n{}\n{connect}{}</article>\n",
         w.slug,
         esc(&w.topics.join(" ")),
         esc(&w.lang),
         access.0,
-        both(&w.title.en, &w.title.de),
+        own("h2", &w.lang, &w.title),
         pills(&head),
-        both(&w.summary.en, &w.summary.de),
+        own("p", &w.lang, &w.summary),
         pills(&facts),
         metrics(w),
     )
@@ -303,5 +313,22 @@ mod tests {
         for s in ["private, contact <a href=\"mailto:a@example.org\">admin</a></span>", "privat, <a href=\"mailto:a@example.org\">Admin</a> kontaktieren</span>"] {
             assert!(html.contains(s), "{s} missing in {html}");
         }
+    }
+
+    #[test]
+    fn title_and_summary_follow_the_wiki_language() {
+        let html = |lang: &str| {
+            let text = format!(
+                "[topics]\n[languages]\nen = {{ en = \"English\", de = \"Englisch\" }}\nde = {{ en = \"German\", de = \"Deutsch\" }}\nfr = {{ en = \"French\", de = \"Französisch\" }}\n[[wikis]]\nslug = \"w\"\ntitle = {{ en = \"Mushrooms\", de = \"Pilze\" }}\nsummary = {{ en = \"About & on\", de = \"Über & zu\" }}\ntopics = []\nlang = \"{lang}\"\nversion = \"1\""
+            );
+            let c: Config = toml::from_str(&text).unwrap();
+            panel(&c.wikis[0], &c)
+        };
+        let de = html("de");
+        assert!(de.contains("<h2 lang=\"de\">Pilze</h2>") && de.contains("<p lang=\"de\">Über &amp; zu</p>"), "{de}");
+        let en = html("en");
+        assert!(en.contains("<h2 lang=\"en\">Mushrooms</h2>") && en.contains("<p lang=\"en\">About &amp; on</p>"), "{en}");
+        let fr = html("fr");
+        assert!(fr.contains(&format!("<h2>{}</h2>", both("Mushrooms", "Pilze"))), "{fr}");
     }
 }

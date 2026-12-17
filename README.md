@@ -8,7 +8,7 @@ slug = "my-wiki"
 title = { en = "My wiki", de = "Mein Wiki" }
 summary = { en = "One sentence.", de = "Ein Satz." }
 topics = ["philosophy"]                    # from [topics]
-lang = "en"                                # from [languages]
+lang = "en"                                # from [languages]; title and summary show in it
 version = "2026-12-16"                     # free text
 endpoint = "https://wiki.example.org/mcp"  # leave out while not online
 key = "public-key"                         # public; private: contact = "mailto:admin@example.org"
