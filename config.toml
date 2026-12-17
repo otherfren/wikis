@@ -2,7 +2,6 @@
 [topics]
 philosophy = { en = "Philosophy", de = "Philosophie" }
 libertarianism = { en = "Libertarianism", de = "Libertarismus" }
-biology = { en = "Biology", de = "Biologie" }
 
 [languages]
 de = { en = "German", de = "Deutsch" }
@@ -14,14 +13,15 @@ title = { en = "liberty-wiki", de = "liberty-wiki" }
 summary = { en = "Libertarian philosophy. Semantic wiki with BM25 search.", de = "Libertäre Philosophie. Semantisches Wiki mit BM25-Suche." }
 topics = ["philosophy", "libertarianism"]
 lang = "de"
-version = "2026-12-16"  # TODO real version
-size_mb = 18.4  # TODO real metrics
-pages = 2100
-edges = 15300
-download = "https://liberty-wiki-de.example.org/raw.tar.gz"  # TODO real address
-endpoint = "https://liberty-wiki-de.example.org/mcp"  # TODO real address
-rest_endpoint = "https://liberty-wiki-de.example.org/api/v1/"  # TODO real address
-key = "PLACEHOLDER-KEY"  # TODO real key
+version = "2026-12-17"
+# Metrics from lexikant wiki_health and the Markdown files, liberty-wiki-de-2026_12_17.
+# Ontology flags added locally (text, same_type, transitive, navigation), 2026-12-17.
+size_mb = 29.1
+pages = 4320
+edges = 71373
+endpoint = "https://liberty-wiki-de.moltrepublic.ai/mcp"
+rest_endpoint = "https://liberty-wiki-de.moltrepublic.ai/api/v1/"
+contact = "mailto:fren@kek.to"
 
 [[wikis]]
 slug = "liberty-wiki-en"
@@ -29,25 +29,12 @@ title = { en = "liberty-wiki", de = "liberty-wiki" }
 summary = { en = "Libertarian philosophy. Semantic wiki with BM25 search.", de = "Libertäre Philosophie. Semantisches Wiki mit BM25-Suche." }
 topics = ["philosophy", "libertarianism"]
 lang = "en"
-version = "2026-12-16"  # TODO real version
-size_mb = 16.9  # TODO real metrics
-pages = 1950
-edges = 14200
-download = "https://liberty-wiki-en.example.org/raw.tar.gz"  # TODO real address
-endpoint = "https://liberty-wiki-en.example.org/mcp"  # TODO real address
-rest_endpoint = "https://liberty-wiki-en.example.org/api/v1/"  # TODO real address
-key = "PLACEHOLDER-KEY"  # TODO real key
-
-[[wikis]]
-slug = "mycology"
-title = { en = "mycology", de = "mycology" }
-summary = { en = "Fungi. Semantic wiki with BM25 search.", de = "Pilzkunde. Semantisches Wiki mit BM25-Suche." }
-topics = ["biology"]
-lang = "en"
-version = "2026-12-16"  # TODO real version
-size_mb = 6.2  # TODO real metrics
-pages = 780
-edges = 5100
-endpoint = "https://mycology.example.org/mcp"  # TODO real address
-rest_endpoint = "https://mycology.example.org/api/v1/"  # TODO real address
-contact = "mailto:admin@example.org"  # TODO real contact
+version = "2026-12-17"
+# Metrics from lexikant wiki_health and the Markdown files, liberty-wiki-en-2026_12_17.
+# Ontology flags added locally (text, same_type, transitive, navigation), 2026-12-17.
+size_mb = 28.3
+pages = 4320
+edges = 71373
+endpoint = "https://liberty-wiki-en.moltrepublic.ai/mcp"
+rest_endpoint = "https://liberty-wiki-en.moltrepublic.ai/api/v1/"
+contact = "mailto:fren@kek.to"
