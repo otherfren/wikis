@@ -29,6 +29,7 @@ struct Wiki {
     lang: String,
     version: String,
     endpoint: Option<String>,
+    rest_endpoint: Option<String>,
     key: Option<String>,
     contact: Option<String>,
     license: Option<String>,
@@ -66,6 +67,14 @@ impl Wiki {
         }
         if self.download.as_ref().is_some_and(|d| !d.strip_prefix("https://").is_some_and(|r| only(r, ".-_~/:%?=&+"))) {
             return Err("download: not a plain https URL");
+        }
+        if let Some(url) = &self.rest_endpoint {
+            if self.endpoint.is_none() {
+                return Err("REST requires an MCP endpoint");
+            }
+            if !url.strip_prefix("https://").is_some_and(|s| only(s, ".-_~/:") && !s.starts_with('/') && s.ends_with('/')) {
+                return Err("rest_endpoint: expected an https base URL ending in /");
+            }
         }
         match (&self.endpoint, &self.key, &self.contact) {
             (None, None, None) => Ok(()),
@@ -181,10 +190,20 @@ fn panel(w: &Wiki, c: &Config) -> String {
         facts.push(("offline", both("Not online yet", "Noch nicht online")));
     }
 
-    let mut connect: String = [("MCP URL", "MCP-URL", &w.endpoint), ("API key", "API-Key", &w.key)]
-        .into_iter()
-        .filter_map(|(en, de, v)| v.as_ref().map(|v| copy_row(en, de, v)))
-        .collect();
+    let mut connect = String::new();
+    if let Some(url) = &w.endpoint {
+        connect += &copy_row("MCP URL", "MCP-URL", url);
+    }
+    if let Some(url) = &w.rest_endpoint {
+        connect += &format!(
+            r#"<div class="rest">{}<a href="rest.html">{}</a></div>"#,
+            copy_row("REST URL", "REST-URL", url),
+            both("REST guide for agents", "REST-Anleitung für Agenten")
+        );
+    }
+    if let Some(key) = &w.key {
+        connect += &copy_row("API key", "API-Key", key);
+    }
     if let Some(m) = &w.contact {
         connect += &format!(
             "<div class=\"copy\"><b>{}</b><span class=\"ask\"><span lang=\"en\">private, contact <a href=\"{m}\">admin</a></span><span lang=\"de\">privat, <a href=\"{m}\">Admin</a> kontaktieren</span></span></div>\n",
@@ -222,6 +241,12 @@ fn run(config: &str, out: &str) -> Result<usize, String> {
         .replace("{{banner}}", &BASE64_STANDARD.encode(include_bytes!("banner.webp")))
         .replace("{{filters}}", &filters(&c))
         .replace("{{panels}}", &panels);
+    if c.wikis.iter().any(|w| w.rest_endpoint.is_some()) {
+        for (name, body) in [("rest.html", include_str!("rest.html")), ("openapi.yaml", include_str!("openapi.yaml"))] {
+            let path = std::path::Path::new(out).with_file_name(name);
+            fs::write(&path, body).map_err(|e| format!("{}: {e}", path.display()))?;
+        }
+    }
     fs::write(out, page).map_err(|e| format!("{out}: {e}"))?;
     Ok(c.wikis.len())
 }
@@ -256,6 +281,19 @@ mod tests {
         let c: Config = toml::from_str(&text).map_err(|e| e.to_string())?;
         c.wikis[0].check(&c)?;
         Ok(panel(&c.wikis[0], &c))
+    }
+
+    #[test]
+    fn rest_shares_credentials_and_links_to_guide() {
+        let base = "endpoint = \"https://example.org/mcp\"\nkey = \"demo\"";
+        assert!(!page(base).unwrap().contains("rest.html"));
+        let rest = |url: &str| page(&format!("{base}\nrest_endpoint = \"{url}\""));
+        let html = rest("https://example.org/api/v1/").unwrap();
+        assert_eq!(html.matches("</code><button").count(), 3);
+        assert_eq!(html.matches("<code>demo</code>").count(), 1);
+        assert!(html.contains("href=\"rest.html\""));
+        assert!(rest("http://example.org/").is_err());
+        assert!(rest("https://example.org/api").is_err());
     }
 
     #[test]

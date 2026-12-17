@@ -17,6 +17,7 @@ summary = { en = "Schools, terms and people of ancient ethics, with sources for 
 topics = ["ethics", "history"]
 lang = "de"
 endpoint = "https://one.example.org/mcp"
+rest_endpoint = "https://one.example.org/api/v1/"
 download = "https://one.example.org/raw.tar.gz"
 key = "example-key-example-key-example-key"
 license = "CC-BY-4.0"
@@ -32,6 +33,7 @@ summary = { en = "How mathematical proofs are built and which technique fits whi
 topics = ["logic"]
 lang = "en"
 endpoint = "https://two.example.org/mcp"
+rest_endpoint = "https://two.example.org/api/v1/"
 contact = "mailto:admin@example.org"
 size_mb = 3.2
 pages = 420
@@ -45,6 +47,7 @@ summary = { en = "Wild plants of Central European meadows, their habitats and us
 topics = ["botany"]
 lang = "de"
 endpoint = "https://three.example.org/mcp"
+rest_endpoint = "https://three.example.org/api/v1/"
 download = "https://three.example.org/raw.tar.gz"
 key = "example-key-example-key-example-key"
 license = "CC0-1.0"
@@ -60,6 +63,7 @@ summary = { en = "Dye plants, mordants and recipes, linked to the trades that us
 topics = ["botany", "craft", "history"]
 lang = "en"
 endpoint = "https://four.example.org/mcp"
+rest_endpoint = "https://four.example.org/api/v1/"
 version = "2026-09"
 contact = "https://example.org/contact"
 size_mb = 1.9
@@ -73,6 +77,7 @@ summary = { en = "Arguments in ethics, their premises and the objections raised 
 topics = ["ethics", "logic"]
 lang = "en"
 endpoint = "https://five.example.org/mcp"
+rest_endpoint = "https://five.example.org/api/v1/"
 download = "https://five.example.org/raw.tar.gz"
 key = "example-key-example-key-example-key"
 size_mb = 8.7

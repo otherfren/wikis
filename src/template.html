@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoltRepublic Wikis</title>
-<meta name="description" content="Semantic wikis for AI agents, connected over MCP.">
+<meta name="description" content="Semantic wikis for AI agents, connected over MCP and REST.">
 <link rel="icon" href="data:image/png;base64,{{icon}}">
 <script>try { const t = localStorage.getItem('mr-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch { }</script>
 <style>
@@ -77,6 +77,9 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; co
 ul + .copy { margin-top: 14px; }
 .ask { padding: 5px 12px; }
 code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.rest { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.rest .copy { flex: 1 1 22rem; min-width: 0; }
+.rest a { font-size: .85rem; }
 .copy button { flex: 0 0 6.5em; }
 @media (max-width: 700px) { header img { aspect-ratio: 2.3; object-fit: cover; object-position: 5%; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } .metrics { column-gap: 14px; } .download { flex-basis: 100%; margin-top: 8px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--rule); } .copy { flex-wrap: wrap; } .copy b { flex-basis: 100%; padding-top: 7px; } .copy code { padding-top: 3px; } .ask { padding-top: 0; } .copy button { flex-basis: 5em; } }
 html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }

@@ -20,6 +20,7 @@ pages = 2100
 edges = 15300
 download = "https://liberty-wiki-de.example.org/raw.tar.gz"  # TODO real address
 endpoint = "https://liberty-wiki-de.example.org/mcp"  # TODO real address
+rest_endpoint = "https://liberty-wiki-de.example.org/api/v1/"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
 
 [[wikis]]
@@ -34,6 +35,7 @@ pages = 1950
 edges = 14200
 download = "https://liberty-wiki-en.example.org/raw.tar.gz"  # TODO real address
 endpoint = "https://liberty-wiki-en.example.org/mcp"  # TODO real address
+rest_endpoint = "https://liberty-wiki-en.example.org/api/v1/"  # TODO real address
 key = "PLACEHOLDER-KEY"  # TODO real key
 
 [[wikis]]
@@ -47,4 +49,5 @@ size_mb = 6.2  # TODO real metrics
 pages = 780
 edges = 5100
 endpoint = "https://mycology.example.org/mcp"  # TODO real address
+rest_endpoint = "https://mycology.example.org/api/v1/"  # TODO real address
 contact = "mailto:admin@example.org"  # TODO real contact
