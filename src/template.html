@@ -10,111 +10,192 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#eceff5, #080c14); --panel: light-dark(#f7f9fc, #10151f);
-  --fg: light-dark(#14181f, #e7ebf3); --soft: light-dark(#525a6b, #9aa6ba);
-  --rule: light-dark(#d3d9e4, #232c3b); --code: light-dark(#e7ecf3, #0d1320);
-  --accent: light-dark(#cf5f15, #ff9a4d);
-  --glow1: light-dark(rgba(207,95,21,.13), rgba(255,154,77,.16));
-  --glow2: light-dark(rgba(34,211,238,.08), rgba(34,211,238,.11));
-  --grid: light-dark(rgba(18,28,48,.05), rgba(150,180,255,.04));
+  --bg: light-dark(#eff2f5,#0b1017);
+  --panel: light-dark(#fff,#151d27);
+  --fg: light-dark(#172330,#eef3f8);
+  --soft: light-dark(#546477,#abb9c9);
+  --rule: light-dark(#dce2e9,#304050);
+  --code: light-dark(#f5f7fa,#0e1620);
+  --accent: light-dark(#aa400e,#ff975f);
+  --link: light-dark(#066472,#68d5dc);
+  --green: light-dark(#176346,#70dfb0);
+  --shadow: 0 2px 4px #0e223008;
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
-body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
-body::before {
-  z-index: -2;
-  background: radial-gradient(820px 440px at 84% -6%, var(--glow1), transparent 62%),
-    radial-gradient(680px 520px at -8% 112%, var(--glow2), transparent 60%),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 46px 46px, 46px 46px;
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box }
+[hidden], html[lang=en] span[lang=de], html[lang=de] span[lang=en] { display: none !important }
+body { margin: auto; max-width: 1184px; padding: 22px 32px 64px; background: var(--bg); color: var(--fg); font: 16px/1.5 Lato, system-ui, sans-serif }
+button,input,select { color: inherit; font: inherit }
+button,select,label { cursor: pointer }
+a,button { color: var(--link); text-underline-offset: 3px }
+a:hover,button:hover { color: var(--accent) }
+button { border: 0; background: transparent; padding: 0 }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px }
+svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+h1,h2,p,ul { margin: 0 }
+header img { display: block; width: 100%; height: auto; max-height: 225px; object-fit: cover; object-position: center 50%; border-radius: 16px }
+.toolbar { display: flex; gap: 10px; align-items: center; margin: 22px 0 }
+.directory { font-weight: 800; font-size: 1.45rem; letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; min-width: 232px }
+#count { font: bold .94rem/1.8 Lato,system-ui,sans-serif; text-align: center; min-width: 28px; padding: 0 7px; color: var(--accent); background: color-mix(in srgb,var(--accent) 10%,var(--panel)); border-radius: 7px }
+.search { flex: 1; position: relative; min-width: 120px }
+.search svg { position: absolute; top: 13px; left: 14px; color: var(--soft); pointer-events: none }
+.toolbar :is(button,input,select), #filterToggle { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); height: 44px }
+.toolbar button { display: grid; place-items: center; min-width: 44px; font-size: .85rem; font-weight: bold; color: var(--fg) }
+.toolbar :is(button,select):hover, #filterToggle:hover { border-color: var(--link) }
+#q { padding: 0 12px 0 42px; width: 100% }
+#q::placeholder { color: var(--soft) }
+#sort { font-size: .92rem; padding: 0 10px }
+html[data-mode=dark] .th-moon,html[data-mode=light] .th-sun { display: none }
+main { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 22px; align-items: start }
+#filters,article,#none { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow) }
+#filters { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 18px }
+.filterhead, #filterToggle { display: flex; gap: 8px; align-items: center; font-weight: bold }
+.filterhead button { margin-left: auto; font-size: .86rem }
+#filterToggle { display: none }
+fieldset { margin: 17px 0 0; padding: 0; border: 0; min-width: 0 }
+fieldset + fieldset { border-top: 1px solid var(--rule); padding-top: 14px }
+legend { float: left; width: 100%; font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); padding: 0 0 7px; font-weight: 800 }
+fieldset label { clear: both; display: flex; gap: 9px; line-height: 2; align-items: center; font-size: .96rem }
+fieldset label:hover { color: var(--link) }
+fieldset input { margin: 0; width: 16px; height: 16px; accent-color: var(--link) }
+fieldset small { margin-left: auto; color: var(--soft); font-variant-numeric: tabular-nums }
+article,#none { padding: 22px 24px; overflow-wrap: anywhere }
+article + article { margin-top: 18px }
+.title,ul,.metrics li,.download a { display: flex; align-items: center; flex-wrap: wrap }
+.title { gap: 8px 14px }
+h2 { font: bold 1.65rem/1.2 Georgia,serif; letter-spacing: -.02em }
+p { margin: 6px 0 12px; color: var(--soft) }
+ul { padding: 0; list-style: none }
+.tags { gap: 6px; font-size: .81rem; font-weight: 700 }
+.tags li { --tone: var(--soft); background: color-mix(in srgb,var(--tone) 9%,var(--panel)); padding: 3px 9px; color: var(--tone); border-radius: 6px }
+.tags .lang { --tone: var(--link) }
+.tags .version { background: none; font-weight: 400; padding: 0 3px; font-variant-numeric: tabular-nums }
+.tags .public { --tone: var(--green) }
+.tags .private,.tags .offline { --tone: var(--accent) }
+.tags :is(.public,.private)::before { content: ""; display: inline-block; vertical-align: 2px; width: 6px; height: 6px; background: currentColor; border-radius: 50%; margin-right: 6px }
+.connect { background: var(--code); border-radius: 10px; padding: 0 14px; margin-top: 16px; border: 1px solid var(--rule) }
+.connect:empty { display: none }
+.connect > * + * { border-top: 1px solid var(--rule) }
+.copy,.rest { display: flex; align-items: center; gap: 10px; min-width: 0 }
+.copy { flex: 1; min-height: 44px; padding: 5px 0 }
+.copy b { flex: 0 0 76px; color: var(--soft); font-size: .85rem }
+code { flex: 1; min-width: 0; font: .84rem/1.5 ui-monospace,Consolas,monospace; user-select: all; white-space: nowrap; overflow-x: auto; scrollbar-width: thin }
+.copy button,.rest a,.ask,.download a { font-size: .86rem; font-weight: bold }
+.copy button { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 6px; border-radius: 6px; min-width: 84px }
+.copy button::before { content: ""; width: 10px; height: 11px; border: 1.5px solid currentColor; border-radius: 2px; box-shadow: -3px -3px 0 -1px var(--code),-3px -3px 0 0 currentColor; margin: 3px 2px 0 3px }
+.copy button:hover { background: var(--panel) }
+.copy button.done::before { display: none }
+.rest { display: block; padding-bottom: 11px }
+.rest a { display: inline-flex; align-items: center; gap: 7px; margin-left: 86px; padding: 4px 11px; border-radius: 999px;
+  color: var(--link); background: color-mix(in srgb,var(--link) 8%,var(--panel));
+  border: 1px solid color-mix(in srgb,var(--link) 22%,var(--panel)); text-decoration: none; font-size: .79rem }
+.rest a::after { content: "→"; font-size: 1rem; line-height: 1 }
+.rest a:hover { background: var(--link); color: var(--panel) }
+.ask { color: var(--soft); font-weight: 400 }
+.metrics { gap: 8px 24px; margin-top: 16px; color: var(--soft); font-size: .91rem }
+.metrics b { color: var(--fg); font-variant-numeric: tabular-nums; font-size: 1.04rem }
+.metrics li { gap: 12px }
+.download { margin-left: auto }
+.download a { gap: 6px }
+#none { text-align: center }
+#none button { font-weight: bold }
+@media (max-width: 1000px) {
+  .download { margin: 0 }
 }
-body::after { z-index: -1; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { max-width: 1080px; margin: 0 auto; padding: 0 24px; background: var(--bg); color: var(--fg); font: 17px/1.5 Charter, "Iowan Old Style", "Source Serif Pro", Georgia, serif; }
-button, input { font: inherit; color: inherit; }
-button { border: 0; background: none; color: var(--accent); cursor: pointer; }
-a { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-header { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 24px 0 28px; }
-#theme { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--accent); }
-@media (min-width: 1180px) { #theme { position: absolute; top: 24px; left: calc(100% + 16px); } }
-#theme:hover { background: var(--code); box-shadow: 0 0 16px -4px var(--accent); }
-#theme svg, .download svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-html[data-mode="dark"] .th-moon, html[data-mode="light"] .th-sun { display: none; }
-header img { display: block; width: 100%; height: auto; border-radius: 8px; }
-h1 { flex: 1; min-width: 0; margin: 0; }
-main { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
-#filters { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; margin: -4px; padding: 4px; }
-#q { width: 100%; height: 40px; padding: 0 10px; background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; }
-fieldset { border: 0; padding: 0; margin: 20px 0 0; }
-legend { padding: 0 0 4px; font-weight: 700; color: var(--accent); }
-fieldset label { display: flex; align-items: center; gap: 9px; padding: 2px 0; cursor: pointer; }
-fieldset input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
-article + article { margin-top: 16px; }
-article { padding: 18px 22px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
-h2 { font-size: 1.3rem; line-height: 1.2; margin: 0; }
-.title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 4px; }
-p { margin: 0; }
-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; color: var(--soft); }
-.tags { gap: 6px; margin-top: 10px; font: .72rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.title .tags { margin: 0; }
-.tags li { --tint: light-dark(#525a6b, #9aa6ba); --cut: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); position: relative; isolation: isolate; display: flex; align-items: center; gap: 7px; padding: 4px 12px 4px 10px; color: color-mix(in srgb, var(--tint) 55%, light-dark(#14181f, #b4bccb)); background: color-mix(in srgb, var(--tint) 34%, var(--panel)); clip-path: var(--cut); }
-.tags li::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: color-mix(in srgb, var(--tint) 9%, var(--panel)); clip-path: var(--cut); }
-.tags li::after { content: ""; order: -1; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--tint) 80%, var(--panel)); }
-.tags .topic { --tint: light-dark(#c2500c, #ff7a2b); }
-.tags .lang { --tint: light-dark(#0b7a92, #22d3ee); }
-.tags .public { --tint: light-dark(#1a7a4c, #3fd69b); }
-.tags .private { --tint: light-dark(#9a6b00, #ffc93d); }
-.metrics { align-items: center; gap: 2px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; }
-.metrics b { font-size: 1.15rem; color: var(--fg); font-variant-numeric: tabular-nums; }
-.download { display: flex; align-items: center; gap: 14px; padding-left: 28px; border-left: 1px solid var(--rule); }
-.download a { display: inline-flex; align-items: center; gap: 7px; }
-.download svg { width: 17px; height: 17px; }
-.copy { display: flex; align-items: center; margin-top: 8px; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; }
-.copy b { flex: 0 0 5.5em; padding-left: 12px; font-size: .9rem; }
-ul + .copy { margin-top: 14px; }
-.ask { padding: 5px 12px; }
-code { flex: 1; min-width: 0; padding: 9px 12px; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.rest { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.rest .copy { flex: 1 1 22rem; min-width: 0; }
-.rest a { font-size: .85rem; }
-.copy button { flex: 0 0 6.5em; }
-@media (max-width: 700px) { header img { aspect-ratio: 2.3; object-fit: cover; object-position: 5%; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } #filters { position: static; max-height: none; } .metrics { column-gap: 14px; } .download { flex-basis: 100%; margin-top: 8px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--rule); } .copy { flex-wrap: wrap; } .copy b { flex-basis: 100%; padding-top: 7px; } .copy code { padding-top: 3px; } .ask { padding-top: 0; } .copy button { flex-basis: 5em; } }
-html[lang="en"] span[lang="de"], html[lang="de"] span[lang="en"] { display: none; }
+@media (max-width: 820px) {
+  body { padding: 14px 16px 40px }
+  header img { border-radius: 10px }
+  .toolbar { flex-wrap: wrap; gap: 8px; margin: 14px 0 }
+  .directory { flex: 1; min-width: 0; font-size: 1.22rem }
+  .search { order: 2; flex: 1 1 100% }
+  #sort,#filterToggle { order: 3; flex: 1; height: 40px; font-size: .9rem; min-width: 0 }
+  #filterToggle { display: flex; justify-content: center }
+  main { display: block }
+  #filters { position: static; max-height: none; margin-bottom: 14px }
+  #filters:not(.open) { display: none }
+  fieldset label { line-height: 2.4 }
+  article { padding: 16px }
+  .metrics { gap: 8px 18px }
+  h2 { font-size: 1.4rem }
+}
+@media (max-width: 560px) {
+  .copy { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0; padding: 4px 0 10px }
+  .copy code,.ask { grid-column: 1 / -1 }
+  .copy button { grid-row: 1; grid-column: 2; min-width: 0 }
+  .copy b:has(+ .ask) { padding: 6px 0 }
+  .rest a { margin-left: 0 }
+  .download { flex-basis: 100% }
+  .connect { padding: 0 10px }
+  header img { aspect-ratio: 2.85; object-position: left }
+}
 </style>
 </head>
 <body>
-<header><h1><img src="data:image/webp;base64,{{banner}}" alt="wikis.moltrepublic.ai" width="2064" height="596"></h1><button type="button" id="theme"><svg class="th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
+<header><h1><img src="data:image/webp;base64,{{banner}}" alt="wikis.moltrepublic.ai" width="2064" height="596"></h1></header>
+<div class="toolbar">
+  <div class="directory"><span lang="de">Wiki-Verzeichnis</span><span lang="en">Wiki directory</span><output id="count" aria-live="polite"></output></div>
+  <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" autocomplete="off" spellcheck="false"></div>
+  <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filters">Filter</button>
+  <select id="sort"><option value="original">Default order</option><option value="title">A–Z</option><option value="pages">Most pages</option></select>
+  <button type="button" id="language">DE</button>
+  <button type="button" id="theme"><svg class="th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
 <main>
 <aside id="filters">
-<input type="search" id="q" autocomplete="off" spellcheck="false">
+<div class="filterhead"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span lang="de">Filter</span><span lang="en">Filters</span><button type="button" class="reset"><span lang="en">Reset</span><span lang="de">Zurücksetzen</span></button></div>
 {{filters}}</aside>
 <div id="panels">
-{{panels}}<p id="none" hidden><span lang="en">No wiki found.</span><span lang="de">Kein Wiki gefunden.</span></p>
+{{panels}}<div id="none" hidden><p><span lang="en">No matching wikis.</span><span lang="de">Keine passenden Wikis.</span></p><button type="button" class="reset"><span lang="en">Clear search and filters</span><span lang="de">Suche und Filter zurücksetzen</span></button></div>
 </div>
 </main>
 <script>
+const root = document.documentElement;
 const $ = id => document.getElementById(id);
 const panels = [...document.querySelectorAll('article')];
 const boxes = [...document.querySelectorAll('fieldset input')];
+const facets = ['topic', 'lang', 'access'];
+const text = (en, de) => root.lang === 'de' ? de : en;
+const matches = (p,b) => p.dataset[b.name].split(' ').includes(b.value);
 
+for (const b of boxes) b.parentElement.append(document.createElement('small'));
+const searchable = new Map(panels.map(p => [p, [p.id, ...[...p.querySelectorAll('h2,p,.tags,code')].map(e => e.textContent)].join(' ').toLowerCase()]));
 function filter() {
   const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
-  for (const p of panels) {
-    const text = p.textContent.toLowerCase();
-    p.hidden = !words.every(w => text.includes(w)) || ['topic', 'lang', 'access'].some(facet => {
-      const wanted = boxes.filter(b => b.name === facet && b.checked).map(b => b.value);
-      return wanted.length && !wanted.some(v => p.dataset[facet].split(' ').includes(v));
-    });
+  const selected = boxes.filter(b => b.checked);
+  const results = panels.filter(p => words.every(w => searchable.get(p).includes(w)));
+  const accepts = (p, except) => facets.every(name => {
+    const chosen = selected.filter(b => b.name === name);
+    return name === except || !chosen.length || chosen.some(b => matches(p,b));
+  });
+  const visible = new Set(results.filter(p => accepts(p)));
+  for (const p of panels) p.hidden = !visible.has(p);
+  for (const b of boxes) {
+    b.parentElement.lastElementChild.textContent = results.filter(p => matches(p,b) && accepts(p,b.name)).length;
   }
-  $('none').hidden = panels.some(p => !p.hidden);
+  $('filterToggle').textContent = text('Filters','Filter') + (selected.length ? ' (' + selected.length + ')' : '');
+  $('none').hidden = visible.size > 0;
+  $('count').textContent = visible.size;
+  document.querySelector('.filterhead .reset').hidden = !selected.length && !words.length;
 }
 $('q').oninput = filter;
 for (const b of boxes) b.onchange = filter;
-
-const root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)');
+for (const button of document.querySelectorAll('.reset')) button.onclick = () => {
+  $('q').value = '';
+  for (const b of boxes) b.checked = false;
+  filter();
+  $('q').focus();
+};
+$('filterToggle').onclick = () => {
+  $('filterToggle').setAttribute('aria-expanded', $('filters').classList.toggle('open'));
+};
+$('sort').onchange = () => {
+  const list = [...panels];
+  if ($('sort').value === 'title') list.sort((a,b) => a.querySelector('h2').innerText.localeCompare(b.querySelector('h2').innerText,root.lang));
+  if ($('sort').value === 'pages') list.sort((a,b) => Number(b.dataset.pages) - Number(a.dataset.pages));
+  $('panels').prepend(...list);
+};
+const system = matchMedia('(prefers-color-scheme: dark)');
 const mode = () => root.dataset.theme ?? (system.matches ? 'dark' : 'light');
 const syncTheme = () => { root.dataset.mode = mode(); $('theme').ariaPressed = String(mode() === 'dark'); };
 $('theme').onclick = () => {
@@ -126,19 +207,36 @@ system.onchange = syncTheme;
 syncTheme();
 
 function speak(lang) {
-  document.documentElement.lang = lang;
-  $('q').placeholder = $('q').ariaLabel = lang === 'de' ? 'Suche' : 'Search';
-  $('theme').ariaLabel = lang === 'de' ? 'Tag- und Nachtmodus umschalten' : 'Toggle day and night mode';
+  root.lang = lang;
+  $('language').textContent = text('DE','EN');
+  $('language').ariaLabel = text('Deutsch','English');
+  $('q').placeholder = $('q').ariaLabel = text('Search wikis…','Wikis durchsuchen…');
+  $('theme').ariaLabel = text('Toggle day and night mode','Tag- und Nachtmodus umschalten');
+  $('sort').ariaLabel = text('Sort wikis','Wikis sortieren');
+  $('sort').options[0].text = text('Default order','Standardreihenfolge');
+  $('sort').options[2].text = text('Most pages','Meiste Seiten');
+  filter();
 }
-speak(navigator.language.startsWith('de') ? 'de' : 'en');
-
-for (const b of document.querySelectorAll('.copy button')) b.onclick = async () => {
-  const code = b.previousElementSibling, label = [...b.childNodes];
-  try { await navigator.clipboard.writeText(code.textContent); b.textContent = '✓'; }
-  catch { getSelection().selectAllChildren(code); return; }
-  setTimeout(() => b.replaceChildren(...label), 1500);
+let lang = navigator.language.startsWith('de') ? 'de' : 'en';
+try { lang = localStorage.getItem('mr-lang') || lang; } catch {}
+speak(lang === 'de' ? 'de' : 'en');
+$('language').onclick = () => {
+  speak(text('de','en'));
+  try { localStorage.setItem('mr-lang',root.lang); } catch {}
 };
-filter();
+
+for (const b of document.querySelectorAll('.copy button')) {
+  const code = b.previousElementSibling, label = [...b.childNodes];
+  let timer;
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(code.textContent); }
+    catch { getSelection().selectAllChildren(code); return; }
+    b.textContent = text('✓ Copied','✓ Kopiert');
+    b.classList.add('done');
+    clearTimeout(timer);
+    timer = setTimeout(() => { b.replaceChildren(...label); b.classList.remove('done'); }, 1500);
+  };
+}
 </script>
 </body>
 </html>
